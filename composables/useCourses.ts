@@ -42,10 +42,21 @@ export const useCourses = () => {
       semester: 'Segundo Semestre',
       semesterEn: 'Second Semester',
       color: 'butter',
-      description: 'Generación de código intermedio (C3D), optimizaciones de flujo de control, diseño de activaciones de pila y traducción hacia arquitectura RISC-V.',
-      descriptionEn: 'Intermediate code generation (3AC), control flow optimizations, call stack activation layout, and target code emission for RISC-V architecture.',
+      description: 'Traducción dirigida por la sintaxis, análisis semántico, generación de código intermedio (C3D), diseño de activaciones de pila y traducción hacia arquitectura RISC-V.',
+      descriptionEn: 'Syntax-directed translation, semantic analysis, intermediate code generation (3AC), call stack activation layout, and target code emission for RISC-V architecture.',
       topicsCount: 8,
       slides: [
+        {
+          id: 'traduccion-semantica',
+          title: 'Traducción Dirigida por la Sintaxis y Análisis Semántico',
+          titleEn: 'Syntax-Directed Translation & Semantic Analysis',
+          description: 'Definiciones S-atribuidas y L-atribuidas, árboles de dependencias, eliminación de recursividad izquierda, esquemas de traducción, sistema de tipos y tabla de símbolos interactiva.',
+          descriptionEn: 'S-attributed and L-attributed definitions, dependency graphs, left-recursion elimination, translation schemes, type systems, and interactive symbol & type tables.',
+          file: '/slides/compiladores-2/traduccion-semantica.html',
+          date: '2026',
+          tags: ['TDS', 'Análisis Semántico', 'Sistema de Tipos', 'Tabla de Símbolos', 'Compiladores'],
+          duration: '60 min'
+        },
         {
           id: 'risc-v',
           title: 'De Código 3 Direcciones a RISC-V',
