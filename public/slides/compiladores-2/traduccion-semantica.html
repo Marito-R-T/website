@@ -5,13 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Traducción Dirigida por la Sintaxis y Análisis Semántico | Compiladores</title>
 
-  <!-- Favicon Neo-Brutalista 'M' -->
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-
   <!-- Google Fonts: Estética Synthwave Retro Mate (Idéntica a las presentaciones de cátedra) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1662,7 +1655,7 @@
                 <button type="button" class="sbtn" data-t60="2" style="justify-content:space-between;"><span>3. Analizador Semántico</span><span class="pill pink code">inttofloat</span></button>
                 <button type="button" class="sbtn" data-t60="3" style="justify-content:space-between;"><span>4. Generador Cód. Intermedio</span><span class="pill teal code">C3D</span></button>
                 <button type="button" class="sbtn" data-t60="4" style="justify-content:space-between;"><span>5. Optimizador de Código</span><span class="pill amber code">2 instr.</span></button>
-                <button type="button" class="sbtn" data-t60="5" style="justify-content:space-between;"><span>6. Generador Cód. Máquina</span><span class="pill green code">ASM</span></button>
+                <button type="button" class="sbtn" data-t60="5" style="justify-content:space-between;"><span>6. Generador Cód. Máquina</span><span class="pill green code">RISC-V</span></button>
               </div>
 
               <div class="tile-label" style="margin-top:4px;"><span class="no">02 /</span> Tabla de Símbolos</div>
@@ -2314,11 +2307,11 @@
                 <div style="display:flex;flex-direction:column;min-height:0;background:var(--code-bg);border:1px solid var(--border-cream-faint);border-radius:5px;padding:8px;">
                   <div style="font-family:var(--font-heading);font-size:0.66rem;color:var(--title-cream);margin-bottom:6px;display:flex;justify-content:space-between;">
                     <span>HISTORIAL PASO A PASO DE LA PILA</span>
-                    <span id="stk-action-pill" class="pill teal code">Inicio</span>
+                    <span id="stk-action-pill" class="pill teal code">Siguiente: Expandir E → T R</span>
                   </div>
                   <div style="flex:1;min-height:0;overflow-y:auto;" id="stk-trace-scroll">
                     <table class="tech-table">
-                      <thead><tr><th>#</th><th>Pila</th><th>Entrada</th><th>Acción del Autómata</th></tr></thead>
+                      <thead><tr><th>#</th><th>Pila</th><th>Entrada</th><th>Acción a aplicar</th></tr></thead>
                       <tbody id="stk-trace-tbody"></tbody>
                     </table>
                   </div>
@@ -3231,14 +3224,15 @@
         },
         {
           symKnown: true,
-          cap: '<strong class="hl-green">Fase 6 (Generador de Código Máquina):</strong> Emite instrucciones de punto flotante con registros reales (<code>R1, R2</code>) y modo inmediato <code>#60.0</code>.',
+          cap: '<strong class="hl-green">Fase 6 (Generador de Código RISC-V, ext. F):</strong> Selecciona instrucciones de punto flotante (<code>flw</code>, <code>fmul.s</code>, <code>fadd.s</code>, <code>fsw</code>) y asigna registros físicos <code>ft0, ft1</code>. RISC-V no tiene inmediatos flotantes: <code>60.0</code> se lee del pool de constantes (<code>K60: .float 60.0</code>).',
           html: `
-            <div class="code-pane" style="max-width:480px;width:100%;padding:14px 22px;font-size:0.92rem;flex:0 0 auto;border-color:var(--accent-green);">
-              <div class="code-line"><span class="ln">1</span><span><span class="kw">LDF</span>  R2, id3</span></div>
-              <div class="code-line"><span class="ln">2</span><span><span class="kw">MULF</span> R2, R2, <span class="nm">#60.0</span></span></div>
-              <div class="code-line"><span class="ln">3</span><span><span class="kw">LDF</span>  R1, id2</span></div>
-              <div class="code-line"><span class="ln">4</span><span><span class="kw">ADDF</span> R1, R1, R2</span></div>
-              <div class="code-line ok"><span class="ln">5</span><span><span class="kw">STF</span>  id1, R1</span></div>
+            <div class="code-pane" style="max-width:560px;width:100%;padding:14px 22px;font-size:0.9rem;flex:0 0 auto;border-color:var(--accent-green);">
+              <div class="code-line"><span class="ln">1</span><span><span class="kw">flw</span>    ft0, <span class="ty">id3</span>, t0     <span class="cm"># ft0 ← id3</span></span></div>
+              <div class="code-line"><span class="ln">2</span><span><span class="kw">flw</span>    ft1, <span class="nm">K60</span>, t0     <span class="cm"># ft1 ← 60.0</span></span></div>
+              <div class="code-line"><span class="ln">3</span><span><span class="kw">fmul.s</span> ft0, ft0, ft1    <span class="cm"># ft0 ← id3 * 60.0</span></span></div>
+              <div class="code-line"><span class="ln">4</span><span><span class="kw">flw</span>    ft1, <span class="ty">id2</span>, t0     <span class="cm"># ft1 ← id2</span></span></div>
+              <div class="code-line"><span class="ln">5</span><span><span class="kw">fadd.s</span> ft0, ft1, ft0    <span class="cm"># ft0 ← id2 + ft0</span></span></div>
+              <div class="code-line ok"><span class="ln">6</span><span><span class="kw">fsw</span>    ft0, <span class="ty">id1</span>, t0     <span class="cm"># id1 ← ft0</span></span></div>
             </div>`
         }
       ];
@@ -4174,32 +4168,32 @@
           grammar: 'Gramática LL:  E → T R ;  R → + T R | ε ;  T → n',
           treeTitle: 'ÁRBOL DERIVADO ARRIBA → ABAJO (LL)',
           // stack de fondo a tope (para renderizar torre con tope arriba)
+          // Convención: cada fila es una CONFIGURACIÓN (pila + entrada) y la ACCIÓN que el
+          // autómata aplicará sobre ella; el efecto de esa acción se ve en la fila siguiente.
           steps: [
-            { stack: ['$', 'E'], pos: 0, disp: '[E, $]', inStr: 'n + n $', act: 'Inicio', treeLv: 1, msg: 'Inicio LL: La pila arranca con el símbolo inicial <code>E</code> en el tope esperando predecir toda la entrada.' },
-            { stack: ['$', 'R', 'T'], pos: 0, disp: '[T, R, $]', inStr: 'n + n $', act: 'Derivar/Expandir (E → T R)', treeLv: 2, msg: 'Al ver <code>n</code> en la entrada, expande <code>E → T R</code>: saca <code>E</code> y apila <code>R</code> y luego <code>T</code> en el tope.' },
-            { stack: ['$', 'R', 'n'], pos: 0, disp: '[n, R, $]', inStr: 'n + n $', act: 'Derivar/Expandir (T → n)', treeLv: 3, msg: 'Expande el tope <code>T → n</code> colocando el terminal esperado <code>n</code> en el tope.' },
-            { stack: ['$', 'R'], pos: 1, disp: '[R, $]', inStr: '+ n $', act: 'Emparejar (Match n)', treeLv: 3, msg: '¡Match! El tope <code>n</code> coincide con la entrada <code>n</code>: desapila <code>n</code> y avanza el puntero de entrada a <code>+</code>.' },
-            { stack: ['$', 'R', 'T', '+'], pos: 1, disp: '[+, T, R, $]', inStr: '+ n $', act: 'Derivar/Expandir (R → + T R)', treeLv: 4, msg: 'Con <code>R</code> en el tope y <code>+</code> en la entrada, predice <code>R → + T R</code>.' },
-            { stack: ['$', 'R', 'T'], pos: 2, disp: '[T, R, $]', inStr: 'n $', act: 'Emparejar (Match +)', treeLv: 4, msg: '¡Match! Empareja el operador <code>+</code> y avanza al segundo <code>n</code>.' },
-            { stack: ['$', 'R', 'n'], pos: 2, disp: '[n, R, $]', inStr: 'n $', act: 'Derivar/Expandir (T → n)', treeLv: 5, msg: 'Expande <code>T → n</code> para el segundo operando.' },
-            { stack: ['$', 'R'], pos: 3, disp: '[R, $]', inStr: '$', act: 'Emparejar (Match n)', treeLv: 5, msg: '¡Match! Consume el segundo <code>n</code>; en la entrada solo queda el fin de cadena <code>$</code>.' },
-            { stack: ['$'], pos: 3, disp: '[$]', inStr: '$', act: 'Derivar/Expandir (R → ε)', treeLv: 6, msg: 'Al ver <code>$</code>, aplica <code>R → ε</code> retirando <code>R</code> de la pila.' },
-            { stack: ['$'], pos: 3, disp: '[$]', inStr: '$', act: '✓ Aceptar', treeLv: 6, msg: '<strong>¡Cadena Aceptada!</strong> Tope <code>$</code> coincide con fin de entrada <code>$</code>.' }
+            { stack: ['$', 'E'], pos: 0, disp: '[E, $]', inStr: 'n + n $', act: 'Expandir E → T R', treeLv: 1, msg: '<strong>Configuración inicial:</strong> <code>E</code> en el tope y <code>n</code> como preanálisis. La tabla predictiva indica <code>M[E, n] = E → T R</code>: se sustituirá <code>E</code> por <code>T R</code> (<code>T</code> quedará en el tope).' },
+            { stack: ['$', 'R', 'T'], pos: 0, disp: '[T, R, $]', inStr: 'n + n $', act: 'Expandir T → n', treeLv: 2, msg: 'La expansión anterior ya colocó <code>T R</code> en la pila. Con <code>T</code> en el tope y <code>n</code> en la entrada, <code>M[T, n] = T → n</code>.' },
+            { stack: ['$', 'R', 'n'], pos: 0, disp: '[n, R, $]', inStr: 'n + n $', act: 'Emparejar n', treeLv: 3, msg: 'El tope es el terminal <code>n</code> y coincide con el preanálisis <code>n</code>: se desapilará y el puntero de entrada avanzará a <code>+</code>.' },
+            { stack: ['$', 'R'], pos: 1, disp: '[R, $]', inStr: '+ n $', act: 'Expandir R → + T R', treeLv: 3, msg: 'El primer <code>n</code> ya fue consumido. Con <code>R</code> en el tope y <code>+</code> en la entrada, <code>M[R, +] = R → + T R</code>.' },
+            { stack: ['$', 'R', 'T', '+'], pos: 1, disp: '[+, T, R, $]', inStr: '+ n $', act: 'Emparejar +', treeLv: 4, msg: 'El tope <code>+</code> coincide con la entrada: se emparejará el operador y se avanzará al segundo <code>n</code>.' },
+            { stack: ['$', 'R', 'T'], pos: 2, disp: '[T, R, $]', inStr: 'n $', act: 'Expandir T → n', treeLv: 4, msg: 'Con <code>T</code> en el tope y <code>n</code> en la entrada, se expandirá <code>T → n</code> para el segundo operando.' },
+            { stack: ['$', 'R', 'n'], pos: 2, disp: '[n, R, $]', inStr: 'n $', act: 'Emparejar n', treeLv: 5, msg: 'El tope <code>n</code> coincide con la entrada: se consumirá el segundo <code>n</code> y solo quedará <code>$</code>.' },
+            { stack: ['$', 'R'], pos: 3, disp: '[R, $]', inStr: '$', act: 'Expandir R → ε', treeLv: 5, msg: 'Con <code>R</code> en el tope y <code>$</code> en la entrada, <code>M[R, $] = R → ε</code>: se desapilará <code>R</code> sin apilar nada.' },
+            { stack: ['$'], pos: 3, disp: '[$]', inStr: '$', act: '✓ Aceptar', treeLv: 6, msg: '<strong>¡Cadena aceptada!</strong> El tope <code>$</code> coincide con el fin de entrada <code>$</code>: el árbol de derivación está completo.' }
           ]
         },
         lr: {
           grammar: 'Gramática LR:  E → E + T | T ;  T → n',
           treeTitle: 'ÁRBOL CONSTRUIDO ABAJO → ARRIBA (LR)',
           steps: [
-            { stack: ['$'], pos: 0, disp: '[$]', inStr: 'n + n $', act: 'Inicio', treeLv: 0, msg: 'Inicio LR: La pila inicia vacía (solo <code>$</code>) porque aún no se ha leído ningún símbolo.' },
-            { stack: ['$', 'n'], pos: 1, disp: '[$, n]', inStr: '+ n $', act: 'Shift (Desplazar n)', treeLv: 1, msg: '<strong>Shift:</strong> Desplaza el primer token <code>n</code> desde la entrada hacia el tope de la pila.' },
-            { stack: ['$', 'T'], pos: 1, disp: '[$, T]', inStr: '+ n $', act: 'Reduce (T → n)', treeLv: 2, msg: '<strong>Reduce:</strong> Reconoce el mango <code>n</code> en el tope y lo reduce por su encabezado <code>T</code>.' },
-            { stack: ['$', 'E'], pos: 1, disp: '[$, E]', inStr: '+ n $', act: 'Reduce (E → T)', treeLv: 3, msg: '<strong>Reduce:</strong> Con <code>+</code> como símbolo de preanálisis, reduce <code>T</code> a <code>E</code> antes de desplazar el operador.' },
-            { stack: ['$', 'E', '+'], pos: 2, disp: '[$, E, +]', inStr: 'n $', act: 'Shift (Desplazar +)', treeLv: 3, msg: '<strong>Shift:</strong> Desplaza <code>+</code> a la pila esperando completar el término derecho.' },
-            { stack: ['$', 'E', '+', 'n'], pos: 3, disp: '[$, E, +, n]', inStr: '$', act: 'Shift (Desplazar n)', treeLv: 4, msg: '<strong>Shift:</strong> Desplaza el segundo <code>n</code> a la pila.' },
-            { stack: ['$', 'E', '+', 'T'], pos: 3, disp: '[$, E, +, T]', inStr: '$', act: 'Reduce (T → n)', treeLv: 5, msg: '<strong>Reduce:</strong> Convierte el <code>n</code> del tope en <code>T</code>; ahora en el tope aparece exactamente <code>E + T</code>.' },
-            { stack: ['$', 'E'], pos: 3, disp: '[$, E]', inStr: '$', act: 'Reduce (E → E + T)', treeLv: 6, msg: '<strong>Reduce:</strong> Saca <code>E, +, T</code> de la pila y los colapsa en la raíz <code>E</code>.' },
-            { stack: ['$', 'E'], pos: 3, disp: '[$, E]', inStr: '$', act: '✓ Aceptar', treeLv: 6, msg: '<strong>¡Cadena Aceptada!</strong> Queda <code>[$, E]</code> en pila frente a <code>$</code> en la entrada.' }
+            { stack: ['$'], pos: 0, disp: '[$]', inStr: 'n + n $', act: 'Desplazar (shift) n', treeLv: 0, msg: '<strong>Configuración inicial:</strong> la pila solo tiene <code>$</code>; no hay mango en el tope, así que se desplazará el primer token <code>n</code>.' },
+            { stack: ['$', 'n'], pos: 1, disp: '[$, n]', inStr: '+ n $', act: 'Reducir (reduce) T → n', treeLv: 1, msg: '<code>n</code> ya está en la pila. El tope <code>n</code> es el mango de <code>T → n</code>: se reducirá a <code>T</code>.' },
+            { stack: ['$', 'T'], pos: 1, disp: '[$, T]', inStr: '+ n $', act: 'Reducir (reduce) E → T', treeLv: 2, msg: 'Con <code>+</code> como preanálisis, <code>T</code> se reducirá a <code>E</code> antes de desplazar el operador.' },
+            { stack: ['$', 'E'], pos: 1, disp: '[$, E]', inStr: '+ n $', act: 'Desplazar (shift) +', treeLv: 3, msg: 'En el tope hay <code>E</code> y el preanálisis es <code>+</code>: se desplazará el operador para buscar el término derecho.' },
+            { stack: ['$', 'E', '+'], pos: 2, disp: '[$, E, +]', inStr: 'n $', act: 'Desplazar (shift) n', treeLv: 3, msg: '<code>E +</code> aún no forma un mango completo: se desplazará el segundo <code>n</code>.' },
+            { stack: ['$', 'E', '+', 'n'], pos: 3, disp: '[$, E, +, n]', inStr: '$', act: 'Reducir (reduce) T → n', treeLv: 4, msg: 'El tope <code>n</code> es el mango de <code>T → n</code>: se reducirá a <code>T</code>.' },
+            { stack: ['$', 'E', '+', 'T'], pos: 3, disp: '[$, E, +, T]', inStr: '$', act: 'Reducir (reduce) E → E + T', treeLv: 5, msg: 'En el tope aparece exactamente <code>E + T</code>: se sacarán los tres símbolos y se apilará la raíz <code>E</code>.' },
+            { stack: ['$', 'E'], pos: 3, disp: '[$, E]', inStr: '$', act: '✓ Aceptar', treeLv: 6, msg: '<strong>¡Cadena aceptada!</strong> Queda <code>[$, E]</code> en la pila frente a <code>$</code> en la entrada.' }
           ]
         }
       };
@@ -4258,7 +4252,7 @@
 
         $('#stk-grammar-inline').textContent = m.grammar;
         $('#stk-tree-title').textContent = m.treeTitle;
-        $('#stk-action-pill').textContent = st.act;
+        $('#stk-action-pill').textContent = (idx === m.steps.length - 1 ? '' : 'Siguiente: ') + st.act;
 
         // Cinta de entrada
         $('#stk-tape').innerHTML = TOKENS.map((t, k) => {
@@ -5143,7 +5137,7 @@
         id: 's09', kicker: 'Módulo 06', title: 'El Stack Animado: Descendente LL vs Ascendente LR',
         sim: StkSim,
         steps: [
-          { show: ['#s09-top', '#s09-sim'], note: 'Compara el mismo input <code>n + n $</code> en ambos mundos: en <b>LL</b> la pila predice lo que falta por ver; en <b>LR</b> acumula lo leído hasta reducir un mango.' }
+          { show: ['#s09-top', '#s09-sim'], note: 'Compara el mismo input <code>n + n $</code> en ambos mundos: en <b>LL</b> la pila predice lo que falta por ver; en <b>LR</b> acumula lo leído hasta reducir un mango. Lectura de la traza: cada fila es una <b>configuración</b> (pila + entrada) y la <b>acción que se aplicará</b> sobre ella; su efecto aparece en la fila siguiente.' }
         ]
       },
       {
