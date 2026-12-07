@@ -58,6 +58,17 @@ export const useCourses = () => {
           duration: '60 min'
         },
         {
+          id: 'antlr4-java',
+          title: 'ANTLR4 con Java: de la Gramática al AST',
+          titleEn: 'ANTLR4 with Java: From Grammar to AST',
+          description: 'Generación de analizadores con ANTLR 4.13.2 y Maven, anatomía de gramáticas .g4, lexer, operadores EBNF, precedencia de parser, Listener vs. Visitor y construcción de un AST propio.',
+          descriptionEn: 'Parser generation with ANTLR 4.13.2 and Maven, .g4 grammar anatomy, lexer rules, EBNF operators, parser precedence, Listener vs. Visitor patterns, and custom AST construction.',
+          file: '/slides/compiladores-2/antlr4-java.html',
+          date: '2026',
+          tags: ['ANTLR4', 'Java', 'AST', 'Listener & Visitor', 'Compiladores'],
+          duration: '60 min'
+        },
+        {
           id: 'risc-v',
           title: 'De Código 3 Direcciones a RISC-V',
           titleEn: 'From 3-Address Code to RISC-V',
