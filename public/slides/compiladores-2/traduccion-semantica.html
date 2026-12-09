@@ -1316,6 +1316,66 @@
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-thumb { background: rgba(220, 217, 189, 0.28); border-radius: 3px; }
     ::-webkit-scrollbar-track { background: transparent; }
+  
+    /* =====================================================================
+       DIAPOSITIVAS 15 (Java: tablas de tipos y símbolos) y 16 (AST con Visitors)
+       ===================================================================== */
+    .an { color: var(--accent-amber); font-weight: 600; }
+    .rl { color: #f3c98b; font-weight: 600; }
+    .tk { color: var(--badge-teal); font-weight: 700; }
+    .lb { color: var(--title-pink); font-weight: 700; }
+    .code-line.pk { background: rgba(235, 103, 130, 0.2); border-left-color: var(--title-pink); color: #fff; }
+    .nx-code, .nx-code * { font-variant-ligatures: none; }
+
+    /* Tabla de símbolos Java: búsquedas (ámbar) y ámbitos cerrados (tachado) */
+    .tech-table tr.look-row td { background: rgba(230, 184, 106, 0.2); color: #ffe3b3; }
+    .tech-table tr.closed-row td { opacity: 0.42; text-decoration: line-through; text-decoration-color: rgba(220, 217, 189, 0.45); }
+    .jx-strip { display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px; flex: 0 0 auto; }
+    .jx-strip > .jx-box { min-width: 0; }
+    .jx-box .tile-label { overflow: hidden; text-overflow: ellipsis; }
+    #jav-st-scroll thead th { position: sticky; top: 0; z-index: 2; background: #34362a; }
+    .jx-box { border: 1px solid var(--border-cream-faint); border-radius: 5px; background: rgba(0, 0, 0, 0.25); padding: 6px 9px; min-height: 58px; }
+    .jx-box .tile-label { margin-bottom: 4px; }
+    .jx-scopes { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-family: var(--font-code); font-size: 0.7rem; }
+    .jx-scopes .sc { padding: 2px 7px; border-radius: 3px; border: 1px solid var(--border-cream-faint); color: var(--text-muted); }
+    .jx-scopes .sc.top { border-color: var(--badge-teal); background: rgba(109, 182, 199, 0.22); color: #fff; font-weight: 700; }
+    .jx-scopes .ar { color: var(--text-muted); }
+    .jx-slots { display: flex; gap: 3px; align-items: stretch; }
+    .jx-slot { flex: 1; min-width: 0; border: 1px solid var(--border-cream-faint); border-radius: 3px; text-align: center; padding: 2px 2px 3px; font-family: var(--font-code); }
+    .jx-slot .n { display: block; font-size: 0.58rem; color: var(--text-muted); }
+    .jx-slot .v { display: block; font-size: 0.68rem; color: #fff; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .jx-slot.w2 { flex: 2; border-color: var(--accent-amber); background: rgba(230, 184, 106, 0.14); }
+    .jx-slot.ref { border-color: var(--badge-teal); background: rgba(109, 182, 199, 0.12); }
+    .jx-slot.this { border-color: var(--title-pink); background: rgba(235, 103, 130, 0.14); }
+    .jx-slot.free { border-style: dashed; }
+    .jx-slot.free .v { color: var(--text-muted); font-weight: 400; }
+    .jx-slot.new { box-shadow: 0 0 0 2px rgba(235, 103, 130, 0.65); }
+    .jx-empty { font-size: 0.74rem; color: var(--text-muted); padding-top: 4px; }
+
+    /* AST con Visitors */
+    .ax-trees { display: grid; grid-template-columns: 1.15fr 1fr; gap: 8px; flex: 1; min-height: 0; }
+    .ax-pane { border: 1px solid var(--border-cream-faint); border-radius: 5px; background: rgba(0, 0, 0, 0.22); padding: 6px 8px; display: flex; flex-direction: column; min-height: 0; }
+    .ax-pane svg { flex: 1; min-height: 0; width: 100%; }
+    .ax-n { transition: opacity 0.3s ease; }
+    .ax-n rect { transition: stroke-width 0.2s ease, filter 0.2s ease; }
+    .ax-n.call rect { stroke: #ffffff; stroke-width: 2.6; filter: drop-shadow(0 0 6px rgba(109, 182, 199, 0.9)); }
+    .ax-n.ret rect { stroke: #ffffff; stroke-width: 2.6; filter: drop-shadow(0 0 6px rgba(235, 103, 130, 0.9)); }
+    .ax-n.onstack rect { stroke-width: 2.2; stroke-dasharray: 4 2; }
+    .ax-n.done { opacity: 0.55; }
+    .ax-n.hid, .ax-e.hid { opacity: 0; }
+    .ax-n.fresh rect { stroke: #ffffff; stroke-width: 2.8; filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.55)); }
+    .ax-e { transition: opacity 0.3s ease; }
+    .ax-e.on { stroke: var(--badge-teal) !important; stroke-width: 2.2; }
+    .ax-legend { display: flex; flex-direction: column; gap: 3px; flex: 0 0 auto; margin-top: 7px; font-size: 0.7rem; }
+    .ax-legend .row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+    .ax-legend .lv { color: var(--text-muted); font-family: var(--font-code); font-size: 0.64rem; min-width: 74px; }
+    .ax-chip { font-family: var(--font-code); font-size: 0.64rem; padding: 1px 6px; border-radius: 3px; border: 1.5px solid; color: #fff; transition: box-shadow 0.2s ease; }
+    .ax-chip.abs { font-style: italic; border-style: dashed; color: var(--text-muted); }
+    .ax-chip.hit { box-shadow: 0 0 0 2px #fff; }
+    .ax-stack { display: flex; flex-direction: column; gap: 3px; overflow-y: auto; flex: 1; min-height: 0; }
+    .ax-frame { display: flex; justify-content: space-between; gap: 8px; font-family: var(--font-code); font-size: 0.68rem; padding: 2px 8px; border-radius: 3px; border: 1px solid var(--border-cream-faint); background: var(--bg-olive-dark); }
+    .ax-frame.top { border-color: var(--badge-teal); background: rgba(109, 182, 199, 0.2); color: #fff; }
+    .ax-frame .r { color: #ffb3c2; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -1337,7 +1397,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">01 / 14</span>
+              <span class="pdf-header-pg">01 / 16</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -1414,7 +1474,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">02 / 14</span>
+              <span class="pdf-header-pg">02 / 16</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -1637,7 +1697,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">03 / 14</span>
+              <span class="pdf-header-pg">03 / 16</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -1715,7 +1775,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">04 / 14</span>
+              <span class="pdf-header-pg">04 / 16</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -1835,7 +1895,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">05 / 14</span>
+              <span class="pdf-header-pg">05 / 16</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -1914,7 +1974,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">06 / 14</span>
+              <span class="pdf-header-pg">06 / 16</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -2072,7 +2132,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">07 / 14</span>
+              <span class="pdf-header-pg">07 / 16</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -2166,7 +2226,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">08 / 14</span>
+              <span class="pdf-header-pg">08 / 16</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -2260,7 +2320,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">09 / 14</span>
+              <span class="pdf-header-pg">09 / 16</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -2356,7 +2416,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">10 / 14</span>
+              <span class="pdf-header-pg">10 / 16</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -2408,7 +2468,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">11 / 14</span>
+              <span class="pdf-header-pg">11 / 16</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -2492,7 +2552,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">12 / 14</span>
+              <span class="pdf-header-pg">12 / 16</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -2560,7 +2620,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">13 / 14</span>
+              <span class="pdf-header-pg">13 / 16</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -2660,7 +2720,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">14 / 14</span>
+              <span class="pdf-header-pg">14 / 16</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -2726,6 +2786,153 @@
         </div>
       </section>
 
+      <!-- =================================================================
+           DIAPOSITIVA 15 · TABLA DE TIPOS Y TABLA DE SÍMBOLOS EN JAVA (class Inventario)
+           ================================================================= -->
+      <section class="slide" id="s15" aria-label="Simulador de Tabla de Tipos y Tabla de Símbolos sobre una clase Java">
+        <div class="pdf-window">
+          <div class="pdf-window-header">
+            <div style="display:flex;align-items:center">
+              <div class="pdf-dots"><span class="pdf-dot pink"></span><span class="pdf-dot"></span><span class="pdf-dot teal"></span></div>
+              <span class="pdf-header-kicker"><strong>MÓDULO 10</strong> · TABLA DE TIPOS Y TABLA DE SÍMBOLOS (EJEMPLO COMPLETO JAVA)</span>
+            </div>
+            <div class="pdf-header-right">
+              <div class="pdf-header-line"></div>
+              <span class="pdf-header-pg">15 / 16</span>
+              <span class="pdf-header-circle"></span>
+            </div>
+          </div>
+
+          <div class="slide-hdr">
+            <div>
+              <h2 class="slide-title">El Mismo Proceso en <span class="accent-teal">Java</span>: Ámbitos de Bloque y <span class="accent-pink">Slots de la JVM</span></h2>
+              <p class="slide-sub">Recorre la clase línea por línea: se registran tipos y símbolos, se abren y cierran ámbitos (clase, método, bloque <code>for</code>) y cada variable local recibe un <em>slot</em> en el frame del método.</p>
+            </div>
+          </div>
+
+          <div class="bento">
+            <div class="tile s5 dark rv" id="s15-code">
+              <div class="sim-toolbar">
+                <span style="font-family:var(--font-heading);font-size:0.68rem;color:var(--badge-teal);">INVENTARIO.JAVA</span>
+                <div class="sim-actions">
+                  <button type="button" class="sbtn" id="jav-reset" title="Reiniciar">⏮</button>
+                  <button type="button" class="sbtn pink" id="jav-prev">◀</button>
+                  <button type="button" class="sbtn teal" id="jav-next">Analizar línea ▶</button>
+                  <button type="button" class="sbtn" id="jav-all">Ver Todo</button>
+                </div>
+              </div>
+              <div class="code-pane nx-code" id="jav-code-pane" style="font-size:0.76rem;line-height:1.42;"></div>
+              <div class="sim-caption-box" id="jav-caption" style="font-size:0.78rem;min-height:92px;align-items:flex-start;">
+                <span></span><span class="sim-step-counter" id="jav-ctr"></span>
+              </div>
+            </div>
+
+            <div class="tile s7 cream-border rv" id="s15-tables" style="gap:8px;">
+              <div>
+                <div class="tile-label" style="margin-bottom:4px;">
+                  <span class="no">Tabla 1 /</span> Tabla de Tipos (primitivos + arreglos + clases)
+                  <span class="rt" id="jav-tt-count"></span>
+                </div>
+                <table class="tech-table" style="font-size:0.7rem;">
+                  <thead><tr><th>ID</th><th>Nombre</th><th>Categoría</th><th>TipoBase</th><th>Dim</th><th>Slots</th><th>Ámbito</th></tr></thead>
+                  <tbody id="jav-tt-tbody"></tbody>
+                </table>
+              </div>
+
+              <div style="flex:1;min-height:0;display:flex;flex-direction:column;">
+                <div class="tile-label" style="margin-bottom:4px;">
+                  <span class="no">Tabla 2 /</span> Tabla de Símbolos
+                  <span style="text-transform:none;letter-spacing:0;font-family:var(--font-body);color:var(--text-muted);font-size:0.66rem;">rosa = nuevo · ámbar = búsqueda · tachado = ámbito cerrado</span>
+                  <span class="rt" id="jav-st-count"></span>
+                </div>
+                <div style="flex:1;min-height:0;overflow-y:auto;" id="jav-st-scroll">
+                  <table class="tech-table" style="font-size:0.69rem;">
+                    <thead><tr><th>ID</th><th>Nombre</th><th>Categoría</th><th>Tipo</th><th>NumP</th><th>ListP</th><th>Slot / Dir</th><th>Ámbito</th></tr></thead>
+                    <tbody id="jav-st-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="jx-strip">
+                <div class="jx-box">
+                  <div class="tile-label"><span class="no">Pila de ámbitos</span> · tope →</div>
+                  <div class="jx-scopes" id="jav-scopes"></div>
+                </div>
+                <div class="jx-box">
+                  <div class="tile-label"><span class="no">Frame JVM</span> <span id="jav-frame-name">variables locales</span></div>
+                  <div id="jav-slots"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           DIAPOSITIVA 16 · CONSTRUCCIÓN DEL AST CON VISITORS (ANTLR4)
+           ================================================================= -->
+      <section class="slide" id="s16" aria-label="Construcción de un AST con nodos especializados usando Visitors de ANTLR4">
+        <div class="pdf-window">
+          <div class="pdf-window-header">
+            <div style="display:flex;align-items:center">
+              <div class="pdf-dots"><span class="pdf-dot pink"></span><span class="pdf-dot"></span><span class="pdf-dot teal"></span></div>
+              <span class="pdf-header-kicker"><strong>MÓDULO 11</strong> · AST CON VISITORS DE ANTLR4</span>
+            </div>
+            <div class="pdf-header-right">
+              <div class="pdf-header-line"></div>
+              <span class="pdf-header-pg">16 / 16</span>
+              <span class="pdf-header-circle"></span>
+            </div>
+          </div>
+
+          <div class="slide-hdr">
+            <div>
+              <h2 class="slide-title">Del Árbol de ANTLR al <span class="accent-pink">AST</span>: un <span class="accent-teal">Nodo Especializado</span> por Operación</h2>
+              <p class="slide-sub">Cada <code>visitX</code> visita a sus hijos, recibe sus nodos y devuelve un nodo nuevo: <code>SumaNode</code>, <code>RestaNode</code>, <code>MultiplicacionNode</code>, <code>DivisionNode</code>, <code>PotenciaNode</code> y <code>AsignacionNode</code>.</p>
+            </div>
+          </div>
+
+          <div class="bento">
+            <div class="tile s7 cream-border rv" id="s16-trees">
+              <div class="sim-toolbar">
+                <div class="sim-tabs" id="ast-inputs"></div>
+                <div class="sim-actions">
+                  <button type="button" class="sbtn" id="ast-reset" title="Reiniciar">⏮</button>
+                  <button type="button" class="sbtn pink" id="ast-prev">◀</button>
+                  <button type="button" class="sbtn teal" id="ast-next">Paso ▶</button>
+                  <button type="button" class="sbtn" id="ast-auto">▶ Auto</button>
+                </div>
+              </div>
+              <div class="ax-trees">
+                <div class="ax-pane">
+                  <div class="tile-label"><span class="no">Árbol de ANTLR</span> (parse tree · <span id="ast-pt-n"></span> nodos)</div>
+                  <svg id="ast-pt-svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Árbol de análisis de ANTLR"></svg>
+                </div>
+                <div class="ax-pane">
+                  <div class="tile-label" style="color:var(--title-pink);"><span class="no">AST propio</span> (<span id="ast-ast-n"></span> nodos)</div>
+                  <svg id="ast-ast-svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="AST construido por el visitor"></svg>
+                </div>
+              </div>
+              <div class="ax-legend" id="ast-legend"></div>
+              <div class="sim-caption-box" id="ast-caption" style="font-size:0.8rem;min-height:50px;">
+                <span></span><span class="sim-step-counter" id="ast-ctr"></span>
+              </div>
+            </div>
+
+            <div class="tile s5 dark rv" id="s16-code">
+              <div class="sim-toolbar">
+                <div class="sim-tabs" id="ast-tabs"></div>
+              </div>
+              <div class="code-pane nx-code" id="ast-code" style="font-size:0.7rem;line-height:1.38;"></div>
+              <div style="height:118px;flex:0 0 auto;margin-top:8px;display:flex;flex-direction:column;border:1px solid var(--border-cream-faint);border-radius:5px;padding:6px 8px;background:rgba(0,0,0,0.25);">
+                <div class="tile-label" style="color:var(--title-pink);">Pila de llamadas visit (tope abajo) · valor devuelto</div>
+                <div class="ax-stack" id="ast-stack"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </div>
   </div>
 
@@ -2739,7 +2946,7 @@
 
   <div id="index-drawer" aria-label="Temario rápido de diapositivas">
     <div style="font-family:var(--font-heading);font-size:0.7rem;color:var(--title-pink);padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid var(--border-cream-faint);">
-      TEMARIO INTERACTIVO (14 MÓDULOS)
+      TEMARIO INTERACTIVO (16 DIAPOSITIVAS)
     </div>
     <div id="index-list"></div>
   </div>
@@ -5074,7 +5281,680 @@
     })();
 
     /* =====================================================================
-       15. DEFINICIÓN MAESTRA DE LAS 14 DIAPOSITIVAS Y MOTOR DE PASOS (ENGINE)
+       14b. UTILIDADES COMPARTIDAS POR LAS DIAPOSITIVAS 15 Y 16
+            (resaltado de Java/ANTLR, montaje de código y árboles SVG)
+       ===================================================================== */
+    const NX = (() => {
+      const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const JAVA_KW = new Set(('abstract boolean break case catch char class continue default do double else enum extends final finally ' +
+        'float for if implements import instanceof int interface long new null package private protected public record return ' +
+        'short static super switch this throw throws try var void while true false').split(' '));
+      const ANTLR_KW = new Set('grammar lexer parser fragment returns options tokens import mode skip channel HIDDEN EOF'.split(' '));
+      const span = (c, t) => `<span class="${c}">${esc(t)}</span>`;
+
+      function hlJava(line) {
+        const re = /(\/\/.*$)|("(?:[^"\\]|\\.)*")|('(?:[^'\\]|\\.)*')|(@\w+)|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_]\w*\b)(\s*\()?/g;
+        let out = '', last = 0, m;
+        while ((m = re.exec(line))) {
+          out += esc(line.slice(last, m.index));
+          if (m[1]) out += span('cm', m[0]);
+          else if (m[2] || m[3]) out += span('st', m[0]);
+          else if (m[4]) out += span('an', m[0]);
+          else if (m[5]) out += span('nm', m[0]);
+          else {
+            const w = m[6];
+            if (JAVA_KW.has(w)) out += span('kw', w) + (m[7] ? esc(m[7]) : '');
+            else if (m[7]) out += span('fn', w) + esc(m[7]);
+            else if (/^[A-Z]/.test(w)) out += span('ty', w);
+            else out += esc(w);
+          }
+          last = re.lastIndex;
+        }
+        return out + esc(line.slice(last));
+      }
+      function hlAntlr(line) {
+        const re = /(\/\/.*$)|('(?:[^'\\]|\\.)*')|(\[(?:[^\]\\]|\\.)*\])|(#\s*\w+)|(<assoc=\w+>)|(->)|(\b[A-Za-z_]\w*\b)|([?*+|])/g;
+        let out = '', last = 0, m;
+        while ((m = re.exec(line))) {
+          out += esc(line.slice(last, m.index));
+          if (m[1]) out += span('cm', m[0]);
+          else if (m[2] || m[3]) out += span('st', m[0]);
+          else if (m[4]) out += span('lb', m[0]);
+          else if (m[5]) out += span('an', m[0]);
+          else if (m[6]) out += span('kw', m[0]);
+          else if (m[7]) {
+            const w = m[7];
+            if (ANTLR_KW.has(w)) out += span('kw', w);
+            else if (/^[A-Z]/.test(w)) out += span('tk', w);
+            else out += span('rl', w);
+          } else out += span('kw', m[0]);
+          last = re.lastIndex;
+        }
+        return out + esc(line.slice(last));
+      }
+      const HL = { java: hlJava, antlr: hlAntlr };
+
+      function mount(el, text, lang) {
+        const lines = text.replace(/^\n/, '').replace(/\s+$/, '').split('\n');
+        const fn = HL[lang] || esc;
+        el.innerHTML = lines.map((l, i) => `<div class="code-line"><span class="ln">${i + 1}</span><span>${fn(l) || ' '}</span></div>`).join('');
+        el.scrollTop = 0;
+        return lines;
+      }
+      /* act = aguamarina, pk = rosa (líneas 1-based); centra el bloque marcado */
+      function mark(el, act = [], pk = [], scroll = true) {
+        const rows = $$('.code-line', el);
+        rows.forEach(r => r.classList.remove('act', 'pk'));
+        act.forEach(n => rows[n - 1] && rows[n - 1].classList.add('act'));
+        pk.forEach(n => rows[n - 1] && rows[n - 1].classList.add('pk'));
+        const all = [...act, ...pk].filter(Boolean).sort((a, b) => a - b);
+        if (!scroll || !all.length || !rows[all[0] - 1]) return;
+        const first = rows[all[0] - 1], lastR = rows[all[all.length - 1] - 1];
+        const mid = (first.offsetTop + lastR.offsetTop + lastR.offsetHeight) / 2;
+        el.scrollTo({ top: Math.max(0, mid - el.clientHeight / 2), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+      }
+      const lineOf = (lines, needle, from = 0) => { for (let i = from; i < lines.length; i++) if (lines[i].includes(needle)) return i + 1; return 0; };
+      /* Bloque (1-based) desde la línea que contiene needle hasta su llave de cierre (incluye @Override previo) */
+      function blockRange(lines, needle) {
+        let s = lines.findIndex(l => l.includes(needle));
+        if (s < 0) return [];
+        const indent = lines[s].match(/^\s*/)[0];
+        if (s > 0 && lines[s - 1].trim() === '@Override') s--;
+        let e = lines.findIndex((l, i) => i >= s && l.includes(needle));
+        if (lines[e].trim().endsWith('{')) {   // bloque multilínea: hasta la llave de cierre con la misma sangría
+          e++;
+          while (e < lines.length && lines[e] !== indent + '}') e++;
+        }
+        const out = [];
+        for (let i = s; i <= Math.min(e, lines.length - 1); i++) out.push(i + 1);
+        return out;
+      }
+
+      /* Árbol SVG con layout por anchura de subárbol. dims(n) → {w, h}; paint(n) → contenido del nodo */
+      function drawTree(svg, root, dims, paint, gap = 10, dy = 54) {
+        const kidsOf = n => n.kids || [];
+        (function sw(n) {
+          n._d = dims(n);
+          const ks = kidsOf(n);
+          ks.forEach(sw);
+          const s = ks.reduce((a, k) => a + k._w, 0) + gap * Math.max(0, ks.length - 1);
+          n._w = Math.max(n._d.w, s);
+        })(root);
+        let maxDepth = 0;
+        (function place(n, x, depth) {
+          n._x = x + n._w / 2;
+          n._y = depth * dy + 22;
+          maxDepth = Math.max(maxDepth, depth);
+          const ks = kidsOf(n);
+          const s = ks.reduce((a, k) => a + k._w, 0) + gap * Math.max(0, ks.length - 1);
+          let cx = x + (n._w - s) / 2;
+          ks.forEach(k => { place(k, cx, depth + 1); cx += k._w + gap; });
+        })(root, 0, 0);
+        const nodes = [];
+        (function walk(n) { nodes.push(n); kidsOf(n).forEach(walk); })(root);
+        let edges = '', body = '';
+        nodes.forEach(n => {
+          if (n.parent && nodes.includes(n.parent)) {
+            const p = n.parent;
+            edges += `<line class="ax-e" data-id="${n.id}" x1="${p._x}" y1="${p._y + p._d.h / 2}" x2="${n._x}" y2="${n._y - n._d.h / 2}" stroke="rgba(220,217,189,0.38)" stroke-width="1.5"/>`;
+          }
+          body += `<g class="ax-n" data-id="${n.id}">${paint(n)}</g>`;
+        });
+        svg.setAttribute('viewBox', `-6 0 ${root._w + 12} ${maxDepth * dy + 46}`);
+        svg.innerHTML = `<g>${edges}</g><g>${body}</g>`;
+        const map = new Map();
+        nodes.forEach(n => map.set(n.id, { n, g: svg.querySelector(`.ax-n[data-id="${n.id}"]`), e: svg.querySelector(`.ax-e[data-id="${n.id}"]`) }));
+        return map;
+      }
+      const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+      return { esc, mount, mark, lineOf, blockRange, drawTree, cap };
+    })();
+
+    /* =====================================================================
+       14c. DIAPOSITIVA 15: TABLA DE TIPOS Y SÍMBOLOS SOBRE UNA CLASE JAVA
+       ===================================================================== */
+    const JavaTab = (() => {
+      const CODE = `public class Inventario {
+    static final int MAX = 10;
+    double total;
+    int[] cantidades = new int[MAX];
+
+    double promedio(int[] datos, int n) {
+        long suma = 0;
+        for (int i = 0; i < n; i++) {
+            suma += datos[i];
+        }
+        double prom = (double) suma / n;
+        return prom;
+    }
+
+    static boolean vacio(String nombre) {
+        boolean r = nombre.isEmpty();
+        return r;
+    }
+}`;
+      const TYPE_ROWS = [
+        ['0', 'int', 'primitivo', '—', '—', '1', 'global'],
+        ['1', 'long', 'primitivo', '—', '—', '2', 'global'],
+        ['2', 'double', 'primitivo', '—', '—', '2', 'global'],
+        ['3', 'boolean', 'primitivo', '—', '—', '1', 'global'],
+        ['4', 'Inventario', 'clase', '—', '—', '1 (ref)', 'global'],
+        ['5', 'int[]', 'arreglo', '0 (int)', '1', '1 (ref)', 'global'],
+        ['6', 'String', 'clase (java.lang)', '—', '—', '1 (ref)', 'global']
+      ];
+      const SYM_ROWS = [
+        ['0', 'Inventario', 'clase', '4 (Inventario)', '—', '—', '—', 'global'],
+        ['1', 'MAX', 'campo static final', '0 (int)', '—', '—', 'static', 'Inventario'],
+        ['2', 'total', 'campo', '2 (double)', '—', '—', 'campo 0', 'Inventario'],
+        ['3', 'cantidades', 'campo', '5 (int[])', '—', '—', 'campo 1', 'Inventario'],
+        ['4', 'promedio', 'método', '2 (double)', '2', '[5, 0]', '—', 'Inventario'],
+        ['5', 'this', 'param implícito', '4 (Inventario)', '—', '—', '0', 'promedio'],
+        ['6', 'datos', 'param', '5 (int[])', '—', '—', '1', 'promedio'],
+        ['7', 'n', 'param', '0 (int)', '—', '—', '2', 'promedio'],
+        ['8', 'suma', 'var local', '1 (long)', '—', '—', '3–4', 'promedio'],
+        ['9', 'i', 'var local', '0 (int)', '—', '—', '5', 'promedio › for'],
+        ['10', 'prom', 'var local', '2 (double)', '—', '—', '5–6', 'promedio'],
+        ['11', 'vacio', 'método static', '3 (boolean)', '1', '[6]', '—', 'Inventario'],
+        ['12', 'nombre', 'param', '6 (String)', '—', '—', '0', 'vacio'],
+        ['13', 'r', 'var local', '3 (boolean)', '—', '—', '1', 'vacio']
+      ];
+      const V = { this: { s: 0, n: 'this', k: 'this' }, datos: { s: 1, n: 'datos', k: 'ref' }, n: { s: 2, n: 'n' }, suma: { s: 3, n: 'suma', w: 2 },
+        i: { s: 5, n: 'i' }, prom: { s: 5, n: 'prom', w: 2 }, nombre: { s: 0, n: 'nombre', k: 'ref' }, r: { s: 1, n: 'r' } };
+      const P = (vars, fresh = [], tag = '') => ({ name: 'promedio' + tag, max: 7, vars, fresh });
+      const Q = (vars, fresh = [], tag = '') => ({ name: 'vacio' + tag, max: 2, vars, fresh });
+      const SC0 = ['global', 'Inventario'];
+      const STEPS = [
+        { line: [1], tt: 5, st: 1, scope: SC0, frame: null,
+          msg: 'La Tabla de Tipos arranca con los <strong>primitivos</strong> (se muestran los 4 que usa el ejemplo; Java tiene 8). <code>class Inventario</code> crea a la vez un <strong>tipo</strong> (ID 4) y un <strong>símbolo</strong> de categoría clase, y abre el ámbito <code>Inventario</code>.' },
+        { line: [2], st: 2,
+          msg: '<code>static final int MAX = 10</code>: campo de <strong>clase</strong> (<code>static</code>) y constante (<code>final</code>). Existe una sola vez en la clase, no en cada objeto. Comprobación: <code>10</code> es <code>int</code> ✓.' },
+        { line: [3], st: 3,
+          msg: '<code>double total</code>: campo de <strong>instancia</strong>; cada objeto tiene su propia copia (campo 0). Los campos no usan slots del frame: viven dentro del objeto, en el heap.' },
+        { line: [4], tt: 6, st: 4,
+          msg: '<code>int[]</code> aún no existía: se crea el tipo 5 (arreglo, TipoBase 0 = int, Dim 1). Se valida <code>new int[MAX]</code>: <code>MAX</code> es int ✓. A diferencia de Pascal, la <strong>longitud no forma parte del tipo</strong>: <code>int[]</code> sirve para cualquier tamaño.' },
+        { line: [6], st: 8, scope: [...SC0, 'promedio'], frame: P([V.this, V.datos, V.n], ['this', 'datos', 'n']),
+          msg: 'Se registra <code>promedio</code> (retorno double, NumP 2, ListP [5, 0]) y se abre su ámbito. <strong>Detalle clave:</strong> el slot 0 es <code>this</code>, un parámetro implícito. <code>datos</code> es una <strong>referencia</strong>: ocupa 1 slot aunque el arreglo tenga 10 elementos (en Pascal, <code>v : vector</code> ocupaba 8 posiciones).' },
+        { line: [7], st: 9, frame: P([V.this, V.datos, V.n, V.suma], ['suma']),
+          msg: '<code>long suma = 0</code>: un <code>long</code> ocupa <strong>2 slots (3 y 4)</strong>, igual que un <code>double</code>; la siguiente variable empezará en el 5. El literal <code>0</code> (int) se ensancha a long implícitamente ✓.' },
+        { line: [8], st: 10, scope: [...SC0, 'promedio', 'for'], frame: P([V.this, V.datos, V.n, V.suma, V.i], ['i']),
+          msg: 'El <code>for</code> abre un <strong>ámbito de bloque</strong> anidado en <code>promedio</code>: <code>i</code> (int, slot 5) solo existe dentro del ciclo. Comprobación: <code>i &lt; n</code> compara int con int y produce boolean ✓.' },
+        { line: [9], look: [9, 6, 8], frame: P([V.this, V.datos, V.n, V.suma, V.i]),
+          msg: 'No declara nada: solo hay <strong>búsquedas</strong> (filas en ámbar), desde el ámbito más interno hacia afuera: <code>i</code> en <code>for</code>; <code>datos</code> y <code>suma</code> en <code>promedio</code>. <code>datos[i]</code> es tipo 5 → TipoBase int, y <code>suma += int</code> promueve int a long ✓.' },
+        { line: [10], scope: [...SC0, 'promedio'], close: [9], frame: P([V.this, V.datos, V.n, V.suma]),
+          msg: 'La <code>}</code> cierra el bloque: <code>i</code> deja de ser visible (fila tachada) y su <strong>slot 5 queda libre</strong>. Usar <code>i</code> después de esta línea daría <code>cannot find symbol</code>.' },
+        { line: [11], st: 11, frame: P([V.this, V.datos, V.n, V.suma, V.prom], ['prom']),
+          msg: '<code>double prom</code> <strong>reutiliza el slot 5</strong> (y el 6, por ser double). Tipos: <code>(double) suma</code> → double; <code>n</code> (int) se promueve a double; double / double → double ✓.' },
+        { line: [12], look: [10, 4], frame: P([V.this, V.datos, V.n, V.suma, V.prom]),
+          msg: '<code>return prom</code>: se busca <code>prom</code> (double) y se compara con el tipo de retorno de <code>promedio</code> (double) ✓. A diferencia de Pascal, no hay símbolo <code>return</code>: el valor viaja por la pila de operandos de la JVM.' },
+        { line: [13], scope: SC0, close: [5, 6, 7, 8, 10], frame: P([V.this, V.datos, V.n, V.suma, V.prom], [], ' (cerrado)'),
+          msg: 'Fin de <code>promedio</code>: se cierra su ámbito. El compilador guarda <code>max_locals = 7</code> (slots 0 a 6) para crear el frame en cada llamada.' },
+        { line: [15], tt: 7, st: 13, scope: [...SC0, 'vacio'], frame: Q([V.nombre], ['nombre']),
+          msg: '<code>String</code> se registra como tipo 6 (clase de <code>java.lang</code>, importada implícitamente). <code>vacio</code> es <strong>static</strong>: no tiene <code>this</code>, así que <code>nombre</code> toma el <strong>slot 0</strong>.' },
+        { line: [16], st: 14, look: [12], frame: Q([V.nombre, V.r], ['r']),
+          msg: '<code>nombre.isEmpty()</code>: se busca <code>nombre</code> (String) y luego el método <code>isEmpty()</code> en la clase <code>String</code>; devuelve boolean, que coincide con <code>boolean r</code> ✓ (slot 1).' },
+        { line: [17], look: [13, 11], frame: Q([V.nombre, V.r]),
+          msg: '<code>return r</code>: boolean coincide con el tipo de retorno de <code>vacio</code> ✓.' },
+        { line: [18, 19], scope: ['global'], close: [1, 2, 3, 4, 11, 12, 13], frame: Q([V.nombre, V.r], [], ' (cerrado)'),
+          msg: 'Se cierran <code>vacio</code> (<code>max_locals = 2</code>) y la clase. Resultado: <strong>7 tipos y 14 símbolos en 4 ámbitos</strong> (<code>Inventario</code>, <code>promedio</code>, <code>for</code>, <code>vacio</code>). En el ámbito global solo queda visible <code>Inventario</code>.' }
+      ];
+      // Completar valores heredados del paso anterior
+      STEPS.forEach((s, i) => {
+        const p = STEPS[i - 1] || { tt: 4, st: 0, scope: SC0, frame: null };
+        if (s.tt === undefined) s.tt = p.tt;
+        if (s.st === undefined) s.st = p.st;
+        if (s.scope === undefined) s.scope = p.scope;
+        if (s.frame === undefined) s.frame = p.frame;
+      });
+
+      const pane = $('#jav-code-pane');
+      NX.mount(pane, CODE, 'java');
+      let idx = 0;
+
+      function slotsHtml(f) {
+        if (!f) return '<div class="jx-empty">Sin método activo: los <strong>campos</strong> no usan slots, viven en el objeto (o en la clase si son <code>static</code>).</div>';
+        let html = '<div class="jx-slots">';
+        for (let s = 0; s < f.max;) {
+          const v = f.vars.find(x => x.s === s);
+          if (v) {
+            const w = v.w || 1;
+            html += `<div class="jx-slot${w === 2 ? ' w2' : ''}${v.k ? ' ' + v.k : ''}${f.fresh.includes(v.n) ? ' new' : ''}"><span class="n">${w === 2 ? `${s}–${s + 1}` : s}</span><span class="v">${v.n}</span></div>`;
+            s += w;
+          } else {
+            html += `<div class="jx-slot free"><span class="n">${s}</span><span class="v">libre</span></div>`;
+            s++;
+          }
+        }
+        return html + '</div>';
+      }
+
+      function render(i) {
+        idx = Math.max(0, Math.min(STEPS.length - 1, i));
+        const st = STEPS[idx];
+        const prev = idx > 0 ? STEPS[idx - 1] : { tt: 4, st: 0 };
+        NX.mark(pane, st.line, []);
+        const closed = new Set(STEPS.slice(0, idx + 1).flatMap(s => s.close || []));
+        $('#jav-tt-tbody').innerHTML = TYPE_ROWS.slice(0, st.tt).map((r, k) =>
+          `<tr class="${k >= prev.tt ? 'active-teal-row' : ''}">${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('');
+        $('#jav-st-tbody').innerHTML = SYM_ROWS.slice(0, st.st).map((r, k) => {
+          let cls = k >= prev.st ? 'active-row' : '';
+          if ((st.look || []).includes(k)) cls = 'look-row';
+          if (closed.has(k)) cls += ' closed-row';
+          return `<tr class="${cls}">${r.map(c => `<td>${c}</td>`).join('')}</tr>`;
+        }).join('');
+        const sc = $('#jav-st-scroll');
+        const target = $('#jav-st-tbody .look-row, #jav-st-tbody .active-row');
+        if (sc) sc.scrollTop = target ? Math.max(0, target.offsetTop - 40) : sc.scrollHeight;
+        $('#jav-tt-count').textContent = `${st.tt} / 7 tipos`;
+        $('#jav-st-count').textContent = `${st.st} / 14 símbolos`;
+        $('#jav-scopes').innerHTML = st.scope.map((s, k) => `${k ? '<span class="ar">›</span>' : ''}<span class="sc${k === st.scope.length - 1 ? ' top' : ''}">${s}</span>`).join('');
+        $('#jav-frame-name').textContent = st.frame ? `${st.frame.name} · max_locals = ${st.frame.max}` : 'variables locales';
+        $('#jav-slots').innerHTML = slotsHtml(st.frame);
+        $('#jav-caption span').innerHTML = st.msg;
+        $('#jav-ctr').textContent = `L${st.line[0]} · ${idx + 1}/${STEPS.length}`;
+        $('#jav-prev').disabled = idx === 0;
+        $('#jav-next').disabled = idx === STEPS.length - 1;
+      }
+      $('#jav-reset').addEventListener('click', () => render(0));
+      $('#jav-prev').addEventListener('click', () => render(idx - 1));
+      $('#jav-next').addEventListener('click', () => render(idx + 1));
+      $('#jav-all').addEventListener('click', () => render(STEPS.length - 1));
+      render(0);
+      return {
+        nextStep() { if (idx < STEPS.length - 1) { render(idx + 1); return true; } return false; },
+        prevStep() { if (idx > 0) { render(idx - 1); return true; } return false; },
+        reset() { render(0); }
+      };
+    })();
+
+    /* =====================================================================
+       14d. DIAPOSITIVA 16: CONSTRUCCIÓN DEL AST CON VISITORS DE ANTLR4
+       ===================================================================== */
+    const AstVis = (() => {
+      const G4 = `grammar Asig;
+
+prog       : asignacion+ EOF ;
+asignacion : ID '=' expr ';' ;
+
+expr : <assoc=right> expr POT expr      # potencia
+     | expr op=(MUL | DIV) expr         # mulDiv
+     | expr op=(SUMA | RESTA) expr      # sumaResta
+     | '(' expr ')'                     # parens
+     | NUM                              # numero
+     | ID                               # variable
+     ;
+
+SUMA  : '+' ;
+RESTA : '-' ;
+MUL   : '*' ;
+DIV   : '/' ;
+POT   : '^' ;
+ID    : [a-zA-Z_] [a-zA-Z_0-9]* ;
+NUM   : [0-9]+ ('.' [0-9]+)? ;
+WS    : [ \\t\\r\\n]+ -> skip ;`;
+      const BUILDER = `package com.mario.asig.ast;
+
+import com.mario.asig.AsigBaseVisitor;
+import com.mario.asig.AsigParser;
+import java.util.ArrayList;
+import java.util.List;
+
+public class AstBuilder extends AsigBaseVisitor<Nodo> {
+
+    @Override
+    public Nodo visitProg(AsigParser.ProgContext ctx) {
+        List<AsignacionNode> sentencias = new ArrayList<>();
+        for (AsigParser.AsignacionContext a : ctx.asignacion())
+            sentencias.add((AsignacionNode) visit(a));
+        return new ProgramaNode(sentencias);
+    }
+
+    @Override
+    public Nodo visitAsignacion(AsigParser.AsignacionContext ctx) {
+        ExprNode valor = expr(ctx.expr());
+        return new AsignacionNode(ctx.ID().getText(), valor);
+    }
+
+    @Override
+    public Nodo visitSumaResta(AsigParser.SumaRestaContext ctx) {
+        ExprNode izq = expr(ctx.expr(0));
+        ExprNode der = expr(ctx.expr(1));
+        if (ctx.op.getType() == AsigParser.SUMA)
+            return new SumaNode(izq, der);
+        return new RestaNode(izq, der);
+    }
+
+    @Override
+    public Nodo visitMulDiv(AsigParser.MulDivContext ctx) {
+        ExprNode izq = expr(ctx.expr(0));
+        ExprNode der = expr(ctx.expr(1));
+        if (ctx.op.getType() == AsigParser.MUL)
+            return new MultiplicacionNode(izq, der);
+        return new DivisionNode(izq, der);
+    }
+
+    @Override
+    public Nodo visitPotencia(AsigParser.PotenciaContext ctx) {
+        ExprNode base = expr(ctx.expr(0));
+        ExprNode exponente = expr(ctx.expr(1));
+        return new PotenciaNode(base, exponente);
+    }
+
+    @Override
+    public Nodo visitParens(AsigParser.ParensContext ctx) {
+        return visit(ctx.expr());   // no crea nodo: los paréntesis desaparecen
+    }
+
+    @Override
+    public Nodo visitNumero(AsigParser.NumeroContext ctx) {
+        return new NumeroNode(Double.parseDouble(ctx.NUM().getText()));
+    }
+
+    @Override
+    public Nodo visitVariable(AsigParser.VariableContext ctx) {
+        return new VariableNode(ctx.ID().getText());
+    }
+
+    private ExprNode expr(AsigParser.ExprContext ctx) {
+        return (ExprNode) visit(ctx);   // visit → accept → visitX del hijo
+    }
+}`;
+      const NODOS = `// Cada clase va en su propio archivo de com.mario.asig.ast
+public abstract class Nodo { }
+
+public abstract class ExprNode extends Nodo { }
+
+public abstract class BinOpNode extends ExprNode {
+    public final ExprNode izq, der;
+    protected BinOpNode(ExprNode izq, ExprNode der) {
+        this.izq = izq;
+        this.der = der;
+    }
+}
+
+public class SumaNode extends BinOpNode {
+    public SumaNode(ExprNode i, ExprNode d) { super(i, d); }
+}
+
+public class RestaNode extends BinOpNode {
+    public RestaNode(ExprNode i, ExprNode d) { super(i, d); }
+}
+
+public class MultiplicacionNode extends BinOpNode {
+    public MultiplicacionNode(ExprNode i, ExprNode d) { super(i, d); }
+}
+
+public class DivisionNode extends BinOpNode {
+    public DivisionNode(ExprNode i, ExprNode d) { super(i, d); }
+}
+
+public class PotenciaNode extends BinOpNode {
+    public PotenciaNode(ExprNode i, ExprNode d) { super(i, d); }
+}
+
+public class NumeroNode extends ExprNode {
+    public final double valor;
+    public NumeroNode(double valor) { this.valor = valor; }
+}
+
+public class VariableNode extends ExprNode {
+    public final String nombre;
+    public VariableNode(String nombre) { this.nombre = nombre; }
+}
+
+public class AsignacionNode extends Nodo {
+    public final String id;
+    public final ExprNode valor;
+    public AsignacionNode(String id, ExprNode valor) {
+        this.id = id;
+        this.valor = valor;
+    }
+}
+
+public class ProgramaNode extends Nodo {
+    public final List<AsignacionNode> sentencias;
+    public ProgramaNode(List<AsignacionNode> sentencias) {
+        this.sentencias = sentencias;
+    }
+}`;
+      const COL = {
+        ProgramaNode: ['#2c2e22', '#dcd9bd'], AsignacionNode: ['#46283c', '#eb6782'],
+        SumaNode: ['#1f3a4a', '#6db6c7'], RestaNode: ['#1f3a4a', '#6db6c7'],
+        MultiplicacionNode: ['#3a3222', '#e6b86a'], DivisionNode: ['#3a3222', '#e6b86a'],
+        PotenciaNode: ['#3b2a45', '#c58be0'], NumeroNode: ['#23382a', '#7bc995'], VariableNode: ['#2a3437', '#a9cbd3'],
+        Nodo: ['transparent', '#bab69c'], ExprNode: ['transparent', '#bab69c'], BinOpNode: ['transparent', '#bab69c']
+      };
+      const OPCLS = { SUMA: 'SumaNode', RESTA: 'RestaNode', MUL: 'MultiplicacionNode', DIV: 'DivisionNode', POT: 'PotenciaNode' };
+      const INPUTS = ['x = 2 + 3 * 4;', 'y = (a - 5) / 2;', 'z = 2 ^ 3 ^ 2 * b;'];
+      const cap = NX.cap, esc = NX.esc;
+
+      /* --- Léxico y sintáctico de Asig.g4 (misma precedencia que ANTLR) --- */
+      function lex(src) {
+        const re = /\s*(?:([0-9]+(?:\.[0-9]+)?)|([a-zA-Z_]\w*)|([-+*/^=;()]))/y;
+        const SYM = { '+': 'SUMA', '-': 'RESTA', '*': 'MUL', '/': 'DIV', '^': 'POT', '=': "'='", ';': "';'", '(': "'('", ')': "')'" };
+        const out = [];
+        let m;
+        while (re.lastIndex < src.trim().length && (m = re.exec(src))) {
+          if (m[1]) out.push({ type: 'NUM', text: m[1] });
+          else if (m[2]) out.push({ type: 'ID', text: m[2] });
+          else out.push({ type: SYM[m[3]], text: m[3] });
+        }
+        out.push({ type: 'EOF', text: '<EOF>' });
+        return out;
+      }
+      function parse(src) {
+        const toks = lex(src);
+        let p = 0, id = 0;
+        const R = (rule, label, kids) => { const n = { id: ++id, kind: 'rule', rule, label, kids }; kids.forEach(k => (k.parent = n)); return n; };
+        const take = () => { const t = toks[p++]; return { id: ++id, kind: 'tok', type: t.type, text: t.text }; };
+        const LV = [{ ops: ['POT'], right: true, label: 'potencia' }, { ops: ['MUL', 'DIV'], label: 'mulDiv' }, { ops: ['SUMA', 'RESTA'], label: 'sumaResta' }];
+        function primary() {
+          const t = toks[p];
+          if (t.text === '(') { const a = take(), e = expr(0), b = take(); return R('expr', 'parens', [a, e, b]); }
+          if (t.type === 'NUM') return R('expr', 'numero', [take()]);
+          return R('expr', 'variable', [take()]);
+        }
+        function expr(min) {
+          let left = primary();
+          for (;;) {
+            const li = LV.findIndex(l => l.ops.includes(toks[p].type));
+            if (li < 0) break;
+            const prec = LV.length - li;
+            if (prec < min) break;
+            const op = take();
+            const right = expr(LV[li].right ? prec : prec + 1);
+            left = R('expr', LV[li].label, [left, op, right]);
+          }
+          return left;
+        }
+        const asigs = [];
+        while (toks[p].type === 'ID') { const a = take(), eq = take(), e = expr(0), sc = take(); asigs.push(R('asignacion', null, [a, eq, e, sc])); }
+        return R('prog', null, [...asigs, take()]);
+      }
+      const ptText = n => n.kind === 'tok' ? (n.type === 'EOF' ? '' : n.text) : n.kids.map(ptText).join('');
+
+      /* --- Recorrido del visitor: genera eventos call / ret y el AST --- */
+      function build(pt) {
+        const ev = [], stack = [];
+        let aid = 1000;
+        const mk = (cls, det, kids) => { const a = { id: ++aid, cls, det, kids }; kids.forEach(k => (k.parent = a)); return a; };
+        const snap = () => stack.map(f => ({ m: f.m, text: f.text, ret: f.ret ? f.ret.cls : null }));
+        function vis(n) {
+          const key = n.label || n.rule;
+          const f = { m: 'visit' + cap(key), text: ptText(n), ret: null };
+          stack.push(f);
+          ev.push({ t: 'call', n, m: f.m, stack: snap() });
+          const k = n.kids;
+          let a, same = false;
+          switch (key) {
+            case 'prog': { const ss = k.filter(x => x.kind === 'rule').map(vis); a = mk('ProgramaNode', `${ss.length} sentencia${ss.length > 1 ? 's' : ''}`, ss); break; }
+            case 'asignacion': { const v = vis(k[2]); a = mk('AsignacionNode', `${k[0].text} =`, [v]); break; }
+            case 'parens': a = vis(k[1]); same = true; break;
+            case 'numero': a = mk('NumeroNode', k[0].text, []); break;
+            case 'variable': a = mk('VariableNode', k[0].text, []); break;
+            default: { const l = vis(k[0]), r = vis(k[2]); a = mk(OPCLS[k[1].type], k[1].text, [l, r]); }
+          }
+          f.ret = a;
+          ev.push({ t: 'ret', n, m: f.m, node: a, same, stack: snap() });
+          stack.pop();
+          return a;
+        }
+        const ast = vis(pt);
+        return { ev, ast };
+      }
+
+      /* --- Dibujo --- */
+      const ptDims = n => n.kind === 'tok' ? { w: Math.max(22, n.text.length * 7.2 + 12), h: 20 } : { w: Math.max(n.rule.length, n.label ? n.label.length + 1 : 0) * 6.6 + 16, h: n.label ? 30 : 22 };
+      const ptPaint = n => {
+        const d = n._d;
+        if (n.kind === 'tok') {
+          const eof = n.type === 'EOF';
+          return `<rect x="${n._x - d.w / 2}" y="${n._y - d.h / 2}" width="${d.w}" height="${d.h}" rx="10" fill="#212319" stroke="${eof ? '#878a72' : '#e6b86a'}" stroke-width="1.4"${eof ? ' stroke-dasharray="3 2"' : ''}/>` +
+            `<text x="${n._x}" y="${n._y + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="${eof ? '#bab69c' : '#ffe3b3'}" style="font-family:var(--font-code)">${esc(n.text)}</text>`;
+        }
+        return `<rect x="${n._x - d.w / 2}" y="${n._y - d.h / 2}" width="${d.w}" height="${d.h}" rx="4" fill="#253b4d" stroke="#6db6c7" stroke-width="1.5"/>` +
+          `<text x="${n._x}" y="${n._y + (n.label ? -2 : 4)}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" style="font-family:var(--font-code)">${n.rule}</text>` +
+          (n.label ? `<text x="${n._x}" y="${n._y + 11}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ff9fb3" style="font-family:var(--font-code)">#${n.label}</text>` : '');
+      };
+      const astDims = a => ({ w: Math.max(a.cls.length * 6.3, a.det.length * 7.4) + 16, h: 32 });
+      const astPaint = a => {
+        const d = a._d, [f, s] = COL[a.cls];
+        return `<rect x="${a._x - d.w / 2}" y="${a._y - d.h / 2}" width="${d.w}" height="${d.h}" rx="5" fill="${f}" stroke="${s}" stroke-width="1.6"/>` +
+          `<text x="${a._x}" y="${a._y - 3}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${s}" style="font-family:var(--font-code)">${a.cls}</text>` +
+          `<text x="${a._x}" y="${a._y + 11}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" style="font-family:var(--font-code)">${esc(a.det)}</text>`;
+      };
+
+      /* --- Leyenda: jerarquía de clases del AST --- */
+      const chip = (c, abs) => `<span class="ax-chip${abs ? ' abs' : ''}" data-cls="${c}" style="border-color:${COL[c][1]};${abs ? '' : `background:${COL[c][0]};`}">${c}</span>`;
+      $('#ast-legend').innerHTML =
+        `<div class="row"><span class="lv">extends Nodo</span>${chip('Nodo', true)}<span class="lv" style="min-width:0;">←</span>${chip('ProgramaNode')}${chip('AsignacionNode')}${chip('ExprNode', true)}</div>` +
+        `<div class="row"><span class="lv">extends Expr</span>${chip('ExprNode', true)}<span class="lv" style="min-width:0;">←</span>${chip('NumeroNode')}${chip('VariableNode')}${chip('BinOpNode', true)}</div>` +
+        `<div class="row"><span class="lv">extends BinOp</span>${chip('BinOpNode', true)}<span class="lv" style="min-width:0;">←</span>${chip('SumaNode')}${chip('RestaNode')}${chip('MultiplicacionNode')}${chip('DivisionNode')}${chip('PotenciaNode')}</div>`;
+
+      const TABS = [['AstBuilder.java', BUILDER, 'java'], ['Asig.g4', G4, 'antlr'], ['Nodos (AST)', NODOS, 'java']];
+      $('#ast-tabs').innerHTML = TABS.map((t, i) => `<button type="button" class="sbtn" data-at="${i}">${t[0]}</button>`).join('');
+      $('#ast-inputs').innerHTML = INPUTS.map((s, i) => `<button type="button" class="sbtn" data-ai="${i}" style="font-family:var(--font-code);">${esc(s)}</button>`).join('');
+      const code = $('#ast-code');
+      let tab = 0, lines = [], inp = 0, k = 0, M = null, ptMap = null, astMap = null, timer = null;
+
+      function stopAuto() { if (timer) { clearInterval(timer); timer = null; } $('#ast-auto').textContent = '▶ Auto'; }
+      function load(i) {
+        stopAuto();
+        inp = i; k = 0;
+        const pt = parse(INPUTS[i]);
+        M = build(pt);
+        let ptN = 0, astN = 0;
+        (function c(n) { ptN++; (n.kids || []).forEach(c); })(pt);
+        (function c(n) { astN++; n.kids.forEach(c); })(M.ast);
+        $('#ast-pt-n').textContent = ptN;
+        $('#ast-ast-n').textContent = astN;
+        M.ptN = ptN; M.astN = astN;
+        ptMap = NX.drawTree($('#ast-pt-svg'), pt, ptDims, ptPaint, 7, 50);
+        astMap = NX.drawTree($('#ast-ast-svg'), M.ast, astDims, astPaint, 10, 56);
+        $$('#ast-inputs .sbtn').forEach((b, x) => b.classList.toggle('active', x === i));
+        render();
+      }
+      function showTab(i) {
+        tab = i;
+        $$('#ast-tabs .sbtn').forEach((b, x) => b.classList.toggle('active', x === i));
+        lines = NX.mount(code, TABS[i][1], TABS[i][2]);
+        render(false);
+      }
+      function retLine(e) {
+        const L = l => NX.lineOf(lines, l);
+        switch (e.n.label || e.n.rule) {
+          case 'prog': return L('return new ProgramaNode');
+          case 'asignacion': return L('return new AsignacionNode');
+          case 'parens': return L('return visit(ctx.expr())');
+          case 'numero': return L('return new NumeroNode');
+          case 'variable': return L('return new VariableNode');
+          default: return L(`return new ${e.node.cls}(`);
+        }
+      }
+      function describe(e) {
+        const key = e.n.label || e.n.rule, txt = esc(ptText(e.n));
+        if (e.t === 'call') {
+          const what = {
+            prog: 'recorre cada <code>asignacion</code> con <code>ctx.asignacion()</code>',
+            asignacion: 'primero visita <code>ctx.expr()</code> para obtener el <code>ExprNode</code> del lado derecho',
+            parens: 'solo visitará la expresión interna',
+            numero: 'es una hoja: no tiene hijos que visitar',
+            variable: 'es una hoja: no tiene hijos que visitar'
+          }[key] || 'visita <code>ctx.expr(0)</code> y <code>ctx.expr(1)</code>; todavía no puede crear su nodo porque necesita los de sus hijos';
+          return `<strong class="hl-teal">↓ ${e.m}(ctx)</strong> sobre <code>"${txt}"</code>: ${what}.`;
+        }
+        const a = e.node;
+        if (e.same) return `<strong class="hl-pink">↑ visitParens</strong> devuelve el <strong>mismo</strong> <code>${a.cls}</code> de su hijo: los paréntesis <strong>no generan nodo</strong>; la agrupación ya quedó en la forma del árbol.`;
+        const args = a.kids.map(c => c.cls.replace('Node', '')).join(', ');
+        let s = `<strong class="hl-pink">↑ ${e.m}</strong> devuelve <code>new ${a.cls}(${key === 'numero' ? a.det : key === 'variable' ? `"${a.det}"` : key === 'asignacion' ? `"${a.det.replace(' =', '')}", ${args}` : args})</code>`;
+        if (OPCLS[e.n.kids[1] && e.n.kids[1].type]) s += `: <code>ctx.op</code> es <code>'${e.n.kids[1].text}'</code> (${e.n.kids[1].type}) → nodo especializado <strong>${a.cls}</strong>.`;
+        else if (key === 'prog') s += `. AST completo: <strong>${M.astN} nodos</strong> frente a ${M.ptN} del árbol de ANTLR.`;
+        else s += '.';
+        return s;
+      }
+      function render(scroll = true) {
+        const e = k > 0 ? M.ev[k - 1] : null;
+        const created = new Set(M.ev.slice(0, k).filter(x => x.t === 'ret').map(x => x.node.id));
+        const returned = new Set(M.ev.slice(0, k).filter(x => x.t === 'ret').map(x => x.n.id));
+        const onStack = new Set();
+        if (e) { const depth = e.stack.length; let walker = e.n; for (let d = 0; d < depth && walker; d++) { onStack.add(walker.id); walker = walker.parent; } }
+        ptMap.forEach(({ n, g, e: edge }) => {
+          g.classList.toggle('call', !!(e && e.t === 'call' && e.n === n));
+          g.classList.toggle('ret', !!(e && e.t === 'ret' && e.n === n));
+          g.classList.toggle('onstack', onStack.has(n.id) && !(e && e.n === n));
+          g.classList.toggle('done', n.kind === 'rule' && returned.has(n.id) && !(e && e.n === n));
+          if (edge) edge.classList.toggle('on', onStack.has(n.id) && onStack.has(n.parent.id));
+        });
+        astMap.forEach(({ n, g, e: edge }) => {
+          const on = created.has(n.id);
+          g.classList.toggle('hid', !on);
+          g.classList.toggle('fresh', !!(e && e.t === 'ret' && e.node === n));
+          if (edge) edge.classList.toggle('hid', !(on && created.has(n.parent.id)));
+        });
+        $$('#ast-legend .ax-chip').forEach(c => c.classList.toggle('hit', !!(e && e.t === 'ret' && !e.same && e.node.cls === c.dataset.cls)));
+        // Código según la pestaña activa
+        if (!e) NX.mark(code, [], [], false);
+        else if (tab === 0) {
+          const rng = NX.blockRange(lines, `Nodo ${e.m}(`);
+          if (e.t === 'call') NX.mark(code, rng, [], scroll);
+          else NX.mark(code, [], [retLine(e)], scroll);
+        } else if (tab === 1) {
+          const key = e.n.label || e.n.rule;
+          NX.mark(code, [e.n.label ? NX.lineOf(lines, '# ' + key) : NX.lineOf(lines, key + ' ')], [], scroll);
+        } else {
+          if (e.t === 'ret') NX.mark(code, [], NX.blockRange(lines, `class ${e.node.cls} `), scroll);
+          else NX.mark(code, [], [], false);
+        }
+        $('#ast-stack').innerHTML = (e ? e.stack : []).map((f, i, arr) =>
+          `<div class="ax-frame${i === arr.length - 1 ? ' top' : ''}" style="margin-left:${i * 8}px;"><span>${f.m}("${esc(f.text)}")</span><span class="r">${f.ret ? '→ ' + f.ret : ''}</span></div>`).join('') ||
+          '<span style="font-size:0.74rem;color:var(--text-muted);">new AstBuilder().visit(arbol) iniciará en visitProg</span>';
+        const sk = $('#ast-stack'); sk.scrollTop = sk.scrollHeight;
+        $('#ast-caption span').innerHTML = e ? describe(e) : `Entrada <code>${esc(INPUTS[inp])}</code>. Pulsa <strong>Paso ▶</strong>: en aguamarina el <code>visit</code> que se llama (↓) y en rosa el nodo del AST que se devuelve (↑).`;
+        $('#ast-ctr').textContent = `Paso ${k} / ${M.ev.length}`;
+        $('#ast-prev').disabled = k === 0;
+        $('#ast-next').disabled = k >= M.ev.length;
+      }
+      function step(d) { const nk = k + d; if (nk < 0 || nk > M.ev.length) return false; k = nk; render(); return true; }
+      $('#ast-inputs').addEventListener('click', ev => { const b = ev.target.closest('[data-ai]'); if (b) load(+b.dataset.ai); });
+      $('#ast-tabs').addEventListener('click', ev => { const b = ev.target.closest('[data-at]'); if (b) showTab(+b.dataset.at); });
+      $('#ast-next').addEventListener('click', () => { stopAuto(); step(1); });
+      $('#ast-prev').addEventListener('click', () => { stopAuto(); step(-1); });
+      $('#ast-reset').addEventListener('click', () => { stopAuto(); k = 0; render(); });
+      $('#ast-auto').addEventListener('click', () => {
+        if (timer) { stopAuto(); return; }
+        if (k >= M.ev.length) { k = 0; render(); }
+        $('#ast-auto').textContent = '⏸ Pausa';
+        timer = setInterval(() => { if (!step(1)) stopAuto(); }, 1100);
+      });
+      load(0);
+      showTab(0);
+      return {
+        nextStep() { stopAuto(); return step(1); }, prevStep() { stopAuto(); return step(-1); }, stopAuto,
+        reset() { stopAuto(); load(0); showTab(0); }
+      };
+    })();
+
+    /* =====================================================================
+       15. DEFINICIÓN MAESTRA DE LAS 16 DIAPOSITIVAS Y MOTOR DE PASOS (ENGINE)
        ===================================================================== */
     const SLIDES = [
       {
@@ -5181,6 +6061,20 @@
         steps: [
           { show: ['#s14-code', '#s14-tables'], note: 'Cierre magistral: avanza línea por línea viendo cómo el arreglo de 8 enteros desplaza <code>k</code> a <code>Dir=8</code> y <code>return</code> a <code>Dir=18</code> en <code>suma</code>.' }
         ]
+      },
+      {
+        id: 's15',
+        kicker: 'Módulo 10',
+        title: 'Tabla de Tipos y Tabla de Símbolos en Java (class Inventario)',
+        sim: JavaTab,
+        steps: [{ show: ['#s15-code', '#s15-tables'], note: 'Avanza línea por línea por la clase Java: se registran tipos y símbolos, se abren y cierran ámbitos (clase, método, bloque for) y cada variable local recibe un slot del frame de la JVM.' }]
+      },
+      {
+        id: 's16',
+        kicker: 'Módulo 11',
+        title: 'AST con Visitors de ANTLR4 (nodos especializados)',
+        sim: AstVis,
+        steps: [{ show: ['#s16-trees', '#s16-code'], note: 'Cada visitX visita a sus hijos y devuelve un nodo especializado: SumaNode, RestaNode, MultiplicacionNode, DivisionNode, PotenciaNode y AsignacionNode. El AST se construye de abajo hacia arriba.' }]
       }
     ];
 
