@@ -69,6 +69,17 @@ export const useCourses = () => {
           duration: '60 min'
         },
         {
+          id: 'codigo-intermedio',
+          title: 'Generación de Código Intermedio (C3D)',
+          titleEn: 'Intermediate Code Generation (3AC)',
+          description: 'Código de 3 Direcciones (C3D), cuádruplos y triples, control de flujo con etiquetas y saltos, booleanos en cortocircuito, arreglos, Stack y Heap, llamadas recursivas y objetos en C3D.',
+          descriptionEn: 'Three-Address Code (3AC), quadruples and triples, control flow with labels and jumps, short-circuit booleans, arrays, Stack and Heap memory, recursive calls, and objects in 3AC.',
+          file: '/slides/compiladores-2/codigo-intermedio.html',
+          date: '2026',
+          tags: ['C3D', 'Cuádruplos', 'Triples', 'Stack & Heap', 'Compiladores'],
+          duration: '60 min'
+        },
+        {
           id: 'risc-v',
           title: 'De Código 3 Direcciones a RISC-V',
           titleEn: 'From 3-Address Code to RISC-V',
