@@ -1376,6 +1376,75 @@
     .ax-frame { display: flex; justify-content: space-between; gap: 8px; font-family: var(--font-code); font-size: 0.68rem; padding: 2px 8px; border-radius: 3px; border: 1px solid var(--border-cream-faint); background: var(--bg-olive-dark); }
     .ax-frame.top { border-color: var(--badge-teal); background: rgba(109, 182, 199, 0.2); color: #fff; }
     .ax-frame .r { color: #ffb3c2; font-weight: 700; }
+
+    /* =====================================================================
+       DIAPOSITIVAS 17–20 · EJERCICIOS EN CLASE (ENUNCIADO Y SOLUCIÓN)
+       ===================================================================== */
+    .ex-text { font-size: 1.02rem; line-height: 1.55; color: var(--text-cream); }
+    .ex-text code { font-size: 0.95em; color: #fff; }
+    .ex-sizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .ex-size { border: 1.5px solid var(--accent-amber); background: rgba(230, 184, 106, 0.1); border-radius: 6px; padding: 10px 8px; text-align: center; }
+    .ex-size code { display: block; font-size: 1.25rem; font-weight: 700; color: var(--accent-amber); }
+    .ex-size b { display: block; font-size: 1.7rem; color: #fff; font-family: var(--font-code); line-height: 1.2; }
+    .ex-size span { font-size: 0.78rem; color: var(--text-muted); }
+    .ex-form { margin-top: 14px; padding: 10px 14px; border-radius: 5px; border: 1px dashed var(--border-cream); font-family: var(--font-code); font-size: 1.08rem; color: var(--title-cream); text-align: center; }
+    .ex-input { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; padding: 14px 6px; flex: 1; }
+    .ex-tok { font-family: var(--font-code); font-size: 1.9rem; font-weight: 700; padding: 4px 14px; border-radius: 6px; border: 2px solid var(--border-cream-faint); background: rgba(0, 0, 0, 0.3); color: var(--title-cream); line-height: 1.25; }
+    .ex-tok.kw { color: var(--badge-teal); border-color: var(--badge-teal); }
+    .ex-tok.op { color: var(--accent-amber); border-color: var(--accent-amber); }
+    .ex-tok.inv { color: var(--title-pink); border-color: var(--title-pink); }
+    .ex-tok.pn { color: var(--text-muted); padding: 4px 8px; }
+    .ex-tasks { list-style: none; display: flex; flex-direction: column; gap: 9px; counter-reset: t; }
+    .ex-tasks li { counter-increment: t; display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; font-size: 1rem; line-height: 1.45; color: var(--text-cream); }
+    .ex-tasks li::before { content: counter(t); font-family: var(--font-heading); font-size: 0.95rem; color: #fff; background: var(--banner-plum); border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; }
+    .ex-tasks code { color: #fff; }
+    .ex-rules-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .ex-rules-list li { font-size: 0.95rem; line-height: 1.45; color: var(--text-cream); padding-left: 16px; position: relative; }
+    .ex-rules-list li::before { content: '▸'; position: absolute; left: 0; color: var(--title-pink); }
+    .ex-inv { display: flex; gap: 10px; margin: 4px 0 2px; }
+    .ex-inv span { font-family: var(--font-code); font-size: 1.15rem; font-weight: 700; padding: 3px 14px; border-radius: 5px; border: 1.5px solid var(--title-pink); background: rgba(235, 103, 130, 0.14); color: #fff; }
+    .ex-bad { display: flex; flex-direction: column; gap: 5px; }
+    .ex-bad div { display: grid; grid-template-columns: 22px auto 1fr; gap: 8px; align-items: baseline; font-size: 0.84rem; color: var(--text-muted); }
+    .ex-bad div::before { content: '✘'; color: var(--accent-red); font-weight: 700; }
+    .ex-bad div.ok::before { content: '✔'; color: var(--accent-green); }
+    .ex-bad code { font-size: 0.86rem; color: #fff; white-space: nowrap; }
+
+    .ex-pane { display: none; flex-direction: column; gap: 9px; flex: 1; min-height: 0; overflow-y: auto; padding-right: 2px; }
+    .ex-pane.on { display: flex; animation: gentleFadeUp 0.3s ease; }
+    .ex-g { background: var(--code-bg); border: 1px solid var(--border-cream-faint); border-radius: 5px; padding: 9px 14px; font-family: var(--font-code); font-size: 1rem; line-height: 1.6; color: var(--title-cream); white-space: pre; flex-shrink: 0; }
+    .ex-g.sm { font-size: 0.86rem; line-height: 1.5; }
+    .ex-g .nt { color: #fff; font-weight: 700; }
+    .ex-g .tk { color: var(--accent-amber); font-weight: 700; }
+    .ex-g .al { color: #1e1218; background: var(--accent-amber); border-radius: 3px; padding: 0 3px; }
+    .ex-g .be { color: #10252c; background: var(--badge-teal); border-radius: 3px; padding: 0 3px; }
+    .ex-g .nw { color: var(--title-pink); font-weight: 700; }
+    .ex-note { font-size: 0.86rem; line-height: 1.45; color: var(--text-cream); padding: 7px 11px; border-radius: 5px; background: rgba(0, 0, 0, 0.25); border-left: 3px solid var(--badge-teal); flex-shrink: 0; }
+    .ex-note.pink { border-left-color: var(--title-pink); }
+    .ex-note.amber { border-left-color: var(--accent-amber); }
+    .ex-note code { color: #fff; }
+    .ex-attrs { display: flex; flex-wrap: wrap; gap: 6px; flex-shrink: 0; }
+    .ex-rr { display: flex; flex-direction: column; gap: 5px; flex-shrink: 0; }
+    .ex-r { display: grid; grid-template-columns: var(--pc, 150px) 1fr; gap: 10px; align-items: baseline; padding: 4px 10px; border: 1px solid var(--border-cream-faint); border-radius: 4px; background: rgba(0, 0, 0, 0.22); font-family: var(--font-code); font-size: 0.78rem; line-height: 1.4; transition: background-color 0.2s ease, border-color 0.2s ease; }
+    .ex-r > b { color: #fff; }
+    .ex-r:not(.stack) > b { white-space: nowrap; }
+    .ex-r > span { color: var(--text-cream); }
+    .ex-r .h { color: var(--badge-teal); }
+    .ex-r .s { color: #ff9fb3; }
+    .ex-r.on-h { background: rgba(109, 182, 199, 0.24); border-color: var(--badge-teal); }
+    .ex-r.on-s { background: rgba(235, 103, 130, 0.26); border-color: var(--title-pink); }
+    .ex-r.stack { grid-template-columns: 1fr; gap: 1px; }
+    .ex-act { color: var(--accent-amber); }
+    .ex-graph-wrap { flex: 1; min-height: 0; background: rgba(0, 0, 0, 0.3); border-radius: 5px; position: relative; }
+    .ex-graph-wrap svg { width: 100%; height: 100%; display: block; }
+    .exn .a { transition: fill 0.2s ease; }
+    .exn.cur rect, .exn.cur circle { stroke: #fff !important; stroke-width: 2.6 !important; filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.45)); }
+    .exn .a.new { font-weight: 800; }
+    .ex-result { font-family: var(--font-code); font-weight: 800; color: var(--accent-green); }
+    .ex-r.stack { padding: 3px 9px; }
+    .ex-glabel { position: absolute; top: 7px; left: 10px; z-index: 2; font-family: var(--font-heading); font-size: 0.62rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--title-pink); pointer-events: none; }
+    .ex-glabel.bl { top: auto; bottom: 7px; }
+    .ex-glabel code { text-transform: none; color: var(--badge-teal); font-size: 0.74rem; letter-spacing: 0; }
+    .ex-ctl { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -1397,7 +1466,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">01 / 16</span>
+              <span class="pdf-header-pg">01 / 20</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -1474,7 +1543,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">02 / 16</span>
+              <span class="pdf-header-pg">02 / 20</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -1697,7 +1766,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">03 / 16</span>
+              <span class="pdf-header-pg">03 / 20</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -1775,7 +1844,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">04 / 16</span>
+              <span class="pdf-header-pg">04 / 20</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -1895,7 +1964,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">05 / 16</span>
+              <span class="pdf-header-pg">05 / 20</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -1974,7 +2043,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">06 / 16</span>
+              <span class="pdf-header-pg">06 / 20</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -2132,7 +2201,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">07 / 16</span>
+              <span class="pdf-header-pg">07 / 20</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -2226,7 +2295,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">08 / 16</span>
+              <span class="pdf-header-pg">08 / 20</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -2320,7 +2389,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">09 / 16</span>
+              <span class="pdf-header-pg">09 / 20</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -2416,7 +2485,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">10 / 16</span>
+              <span class="pdf-header-pg">10 / 20</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -2468,7 +2537,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">11 / 16</span>
+              <span class="pdf-header-pg">11 / 20</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -2552,7 +2621,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">12 / 16</span>
+              <span class="pdf-header-pg">12 / 20</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -2620,7 +2689,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">13 / 16</span>
+              <span class="pdf-header-pg">13 / 20</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -2720,7 +2789,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">14 / 16</span>
+              <span class="pdf-header-pg">14 / 20</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -2798,7 +2867,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">15 / 16</span>
+              <span class="pdf-header-pg">15 / 20</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -2880,7 +2949,7 @@
             </div>
             <div class="pdf-header-right">
               <div class="pdf-header-line"></div>
-              <span class="pdf-header-pg">16 / 16</span>
+              <span class="pdf-header-pg">16 / 20</span>
               <span class="pdf-header-circle"></span>
             </div>
           </div>
@@ -2933,6 +3002,332 @@
         </div>
       </section>
 
+      <!-- =================================================================
+           DIAPOSITIVA 17 · EJERCICIO EN CLASE 1 · ENUNCIADO · MEMORIA EN DECLARACIONES
+           ================================================================= -->
+      <section class="slide" id="s17" aria-label="Enunciado del ejercicio 1: cálculo de memoria en declaraciones de variables">
+        <div class="pdf-window">
+          <div class="pdf-window-header">
+            <div style="display:flex;align-items:center">
+              <div class="pdf-dots"><span class="pdf-dot pink"></span><span class="pdf-dot"></span><span class="pdf-dot teal"></span></div>
+              <span class="pdf-header-kicker"><strong>EJERCICIO EN CLASE 1</strong> · ENUNCIADO · MEMORIA EN DECLARACIONES</span>
+            </div>
+            <div class="pdf-header-right">
+              <div class="pdf-header-line"></div>
+              <span class="pdf-header-pg">17 / 20</span>
+              <span class="pdf-header-circle"></span>
+            </div>
+          </div>
+
+          <div class="slide-hdr">
+            <div>
+              <h2 class="slide-title">Ejercicio 1: <span class="accent-teal">Memoria</span> en Declaraciones de Variables</h2>
+              <p class="slide-sub">El tipo aparece una sola vez al inicio, pero decide cuántos bytes ocupa <strong>cada</strong> identificador de la lista. Calcula el total de bytes reservados.</p>
+            </div>
+            <div class="slide-badges"><span class="pill teal">Heredado ↓</span><span class="pill pink">Sintetizado ↑</span></div>
+          </div>
+          <div class="bento" style="grid-template-rows:auto 1fr;">
+            <div class="tile s5 cream-border rv" id="s17-ctx" style="grid-row:span 2;">
+              <div class="tile-label"><span class="no">Contexto</span> del compilador</div>
+              <p class="ex-text">Cuando se declara una lista de variables separadas por comas en una misma línea, el <strong>tipo</strong> aparece únicamente al inicio, pero determina cuántos <strong>bytes</strong> ocupa cada identificador de la lista.</p>
+              <div class="ex-sizes">
+                <div class="ex-size"><code>int</code><b>4</b><span>bytes</span></div>
+                <div class="ex-size"><code>double</code><b>8</b><span>bytes</span></div>
+                <div class="ex-size"><code>char</code><b>1</b><span>byte</span></div>
+              </div>
+              <div class="ex-form">&lt;tipo&gt; id , id , … , id ;</div>
+              <p class="ex-text" style="margin-top:14px;">Se desea calcular, durante el análisis sintáctico, el <strong>total de bytes</strong> reservados por la declaración.</p>
+            </div>
+            <div class="tile s7 dark rv" id="s17-input">
+              <div class="tile-label"><span class="no">Cadena</span> de entrada</div>
+              <div class="ex-input">
+                <span class="ex-tok kw">double</span><span class="ex-tok">x</span><span class="ex-tok pn">,</span><span class="ex-tok">y</span><span class="ex-tok pn">,</span><span class="ex-tok">z</span><span class="ex-tok pn">;</span>
+              </div>
+            </div>
+            <div class="tile s7 rv" id="s17-tasks">
+              <div class="tile-label"><span class="no">Se pide</span></div>
+              <ol class="ex-tasks">
+                <li><span>Plantea una <strong>GLC con recursividad por la izquierda</strong> que acepte declaraciones <code>&lt;tipo&gt; id, id, … ;</code> para los tipos <code>int</code>, <code>double</code> y <code>char</code>.</span></li>
+                <li><span><strong>Elimina la recursividad por la izquierda</strong> de tu gramática.</span></li>
+                <li><span>Construye el <strong>esquema de traducción L-atribuido</strong>: un atributo <span class="hl-teal">heredado</span> que propague el tamaño del tipo a toda la lista y un atributo <span class="hl-pink">sintetizado</span> que devuelva el total de bytes.</span></li>
+                <li><span>Dibuja el <strong>grafo de dependencias</strong> para <code>double x, y, z;</code> mostrando el flujo de valores hasta el resultado final.</span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           DIAPOSITIVA 18 · EJERCICIO EN CLASE 1 · SOLUCIÓN · TAMAÑO HEREDADO, TOTAL SINTETIZADO
+           ================================================================= -->
+      <section class="slide" id="s18" aria-label="Solución del ejercicio 1 con gramática, esquema de traducción y grafo de dependencias animado">
+        <div class="pdf-window">
+          <div class="pdf-window-header">
+            <div style="display:flex;align-items:center">
+              <div class="pdf-dots"><span class="pdf-dot pink"></span><span class="pdf-dot"></span><span class="pdf-dot teal"></span></div>
+              <span class="pdf-header-kicker"><strong>EJERCICIO EN CLASE 1</strong> · SOLUCIÓN · TAMAÑO HEREDADO, TOTAL SINTETIZADO</span>
+            </div>
+            <div class="pdf-header-right">
+              <div class="pdf-header-line"></div>
+              <span class="pdf-header-pg">18 / 20</span>
+              <span class="pdf-header-circle"></span>
+            </div>
+          </div>
+
+          <div class="slide-hdr">
+            <div>
+              <h2 class="slide-title">Solución 1: el Tamaño <span class="accent-teal">Baja</span> y el Total <span class="accent-pink">Sube</span></h2>
+              <p class="slide-sub">El tamaño nace en <code>T</code>, cruza a su hermano <code>L</code> y desciende por la lista; en <code>ε</code> el total arranca en 0 y cada nivel le suma su tamaño al regresar: <code>0 → 8 → 16 → 24</code>.</p>
+            </div>
+          </div>
+          <div class="bento">
+            <div class="tile s4 dark rv" id="s18-steps">
+              <div class="sim-toolbar" style="margin-bottom:8px;">
+                <div class="sim-tabs" id="ex1-tabs">
+                  <button type="button" class="sbtn active" data-t="0">① GLC</button>
+                  <button type="button" class="sbtn" data-t="1">② Sin rec.</button>
+                  <button type="button" class="sbtn" data-t="2">③ Reglas</button>
+                  <button type="button" class="sbtn" data-t="3">④ Esquema</button>
+                </div>
+              </div>
+              <div class="ex-pane on" data-t="0">
+                <div class="tile-label"><span class="no">1.</span> GLC recursiva por la izquierda</div>
+<div class="ex-g"><span class="nt">D</span> → <span class="nt">T</span> <span class="nt">L</span> <span class="tk">;</span>
+<span class="nt">T</span> → <span class="tk">int</span> | <span class="tk">double</span> | <span class="tk">char</span>
+<span class="nt">L</span> → <span class="nt">L</span> <span class="tk">,</span> <span class="tk">id</span> | <span class="tk">id</span></div>
+                <div class="ex-note"><code>L → L , id</code> es <strong>recursiva por la izquierda</strong>: cada paso agrega un <code>id</code> a la derecha de la lista.</div>
+                <div class="ex-note amber">Derivación: <code>L ⇒ L , id ⇒ L , id , id ⇒ id , id , id</code>. El <code>;</code> cierra la declaración.</div>
+              </div>
+              <div class="ex-pane" data-t="1">
+                <div class="tile-label"><span class="no">2.</span> Eliminar la recursividad izquierda</div>
+<div class="ex-g sm">A → A <span class="al">α</span> | <span class="be">β</span>   ⟹   A → <span class="be">β</span> A'
+                     A' → <span class="al">α</span> A' | ε</div>
+<div class="ex-g sm"><span class="nt">L</span> → <span class="nt">L</span> <span class="al">, id</span> | <span class="be">id</span>      <span class="al">α</span> = <span class="tk">, id</span>   <span class="be">β</span> = <span class="tk">id</span></div>
+<div class="ex-g"><span class="nt">D</span>  → <span class="nt">T</span> <span class="nt">L</span> <span class="tk">;</span>
+<span class="nt">T</span>  → <span class="tk">int</span> | <span class="tk">double</span> | <span class="tk">char</span>
+<span class="nt">L</span>  → <span class="be">id</span> <span class="nw">L'</span>
+<span class="nw">L'</span> → <span class="al">, id</span> <span class="nw">L'</span> | ε</div>
+                <div class="ex-note">Es LL(1): <code>FIRST(, id L') = { , }</code> y <code>FOLLOW(L') = { ; }</code> no se cruzan, así que siempre se sabe qué alternativa elegir.</div>
+              </div>
+              <div class="ex-pane" data-t="2">
+                <div class="tile-label"><span class="no">3.</span> Atributos y reglas semánticas</div>
+                <div class="ex-attrs"><span class="pill pink code">T.tam ↑</span><span class="pill teal code">L.tipo_tam, L'.tipo_tam ↓</span><span class="pill pink code">D, L, L' .total ↑</span></div>
+                <div class="ex-rr">
+                  <div class="ex-r stack" data-r="1"><b>D → T L ;</b><span><span class="h">L.tipo_tam = T.tam</span><br><span class="s">D.total = L.total</span></span></div>
+                  <div class="ex-r stack" data-r="2"><b>T → int</b><span class="s">T.tam = 4</span></div>
+                  <div class="ex-r stack" data-r="3"><b>T → double</b><span class="s">T.tam = 8</span></div>
+                  <div class="ex-r stack" data-r="4"><b>T → char</b><span class="s">T.tam = 1</span></div>
+                  <div class="ex-r stack" data-r="5"><b>L → id L'</b><span><span class="h">L'.tipo_tam = L.tipo_tam</span><br><span class="s">L.total = L.tipo_tam + L'.total</span></span></div>
+                  <div class="ex-r stack" data-r="6"><b>L' → , id L'₁</b><span><span class="h">L'₁.tipo_tam = L'.tipo_tam</span><br><span class="s">L'.total = L'.tipo_tam + L'₁.total</span></span></div>
+                  <div class="ex-r stack" data-r="7"><b>L' → ε</b><span class="s">L'.total = 0</span></div>
+                </div>
+              </div>
+              <div class="ex-pane" data-t="3">
+                <div class="tile-label"><span class="no">4.</span> Esquema de traducción</div>
+                <div class="ex-rr">
+                  <div class="ex-r stack" data-r="1"><b>D → T <span class="ex-act">{ L.tipo_tam = T.tam }</span> L ; <span class="ex-act">{ D.total = L.total }</span></b></div>
+                  <div class="ex-r stack" data-r="2"><b>T → int <span class="ex-act">{ T.tam = 4 }</span></b></div>
+                  <div class="ex-r stack" data-r="3"><b>T → double <span class="ex-act">{ T.tam = 8 }</span></b></div>
+                  <div class="ex-r stack" data-r="4"><b>T → char <span class="ex-act">{ T.tam = 1 }</span></b></div>
+                  <div class="ex-r stack" data-r="5"><b>L → id <span class="ex-act">{ L'.tipo_tam = L.tipo_tam }</span> L'</b><b><span class="ex-act">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ L.total = L.tipo_tam + L'.total }</span></b></div>
+                  <div class="ex-r stack" data-r="6"><b>L' → , id <span class="ex-act">{ L'₁.tipo_tam = L'.tipo_tam }</span> L'₁</b><b><span class="ex-act">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ L'.total = L'.tipo_tam + L'₁.total }</span></b></div>
+                  <div class="ex-r stack" data-r="7"><b>L' → ε <span class="ex-act">{ L'.total = 0 }</span></b></div>
+                </div>
+                <div class="ex-note">La acción de un <span class="hl-teal">heredado</span> va <strong>justo antes</strong> del no terminal que lo usa; la de un <span class="hl-pink">sintetizado</span>, <strong>al final</strong> del cuerpo.</div>
+              </div>
+            </div>
+            <div class="tile s8 cream-border rv" id="s18-graph">
+              <div class="ex-graph-wrap"><div class="ex-glabel">Grafo de dependencias · <code>double x, y, z ;</code></div><svg class="diagram-svg" id="ex1-svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Árbol anotado con grafo de dependencias para double x, y, z"></svg></div>
+              <div class="sim-caption-box" id="ex1-cap" style="min-height:62px;"><span></span>
+                <div class="ex-ctl"><span class="sim-step-counter" id="ex1-ctr"></span>
+                  <div class="sim-actions">
+                    <button type="button" class="sbtn" id="ex1-reset" aria-label="Reiniciar">⏮</button>
+                    <button type="button" class="sbtn pink" id="ex1-prev" aria-label="Paso anterior">◀</button>
+                    <button type="button" class="sbtn teal" id="ex1-next">Paso ▶</button>
+                    <button type="button" class="sbtn" id="ex1-auto">▶ Auto</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           DIAPOSITIVA 19 · EJERCICIO EN CLASE 2 · ENUNCIADO · CALCULADORA DE MODOS PERSISTENTES
+           ================================================================= -->
+      <section class="slide" id="s19" aria-label="Enunciado del ejercicio 2: calculadora de modos persistentes con invert">
+        <div class="pdf-window">
+          <div class="pdf-window-header">
+            <div style="display:flex;align-items:center">
+              <div class="pdf-dots"><span class="pdf-dot pink"></span><span class="pdf-dot"></span><span class="pdf-dot teal"></span></div>
+              <span class="pdf-header-kicker"><strong>EJERCICIO EN CLASE 2</strong> · ENUNCIADO · CALCULADORA DE MODOS PERSISTENTES</span>
+            </div>
+            <div class="pdf-header-right">
+              <div class="pdf-header-line"></div>
+              <span class="pdf-header-pg">19 / 20</span>
+              <span class="pdf-header-circle"></span>
+            </div>
+          </div>
+
+          <div class="slide-hdr">
+            <div>
+              <h2 class="slide-title">Ejercicio 2: Calculadora de <span class="accent-teal">Modos Persistentes</span> con <span class="accent-pink">invert</span></h2>
+              <p class="slide-sub">El operador de un bloque activa un <strong>modo</strong> que se aplica a todos sus números, de izquierda a derecha y sin precedencia. <code>invert</code> cambia el modo a mitad del bloque.</p>
+            </div>
+            <div class="slide-badges"><span class="pill teal">op, ah ↓</span><span class="pill pink">s / val ↑</span></div>
+          </div>
+          <div class="bento" style="grid-template-rows:auto 1fr;">
+            <div class="tile s6 cream-border rv" id="s19-ctx" style="grid-row:span 2;">
+              <div class="tile-label"><span class="no">Reglas</span> del lenguaje</div>
+              <ul class="ex-rules-list">
+                <li>Toda instrucción inicia con <code>init num</code> seguido de <strong>uno o más bloques</strong>.</li>
+                <li>Cada bloque inicia con un operador (<code>+</code>, <code>-</code>, <code>*</code>) y contiene <strong>al menos un número</strong>. Ese operador es el <strong>modo</strong> de todos los números del bloque.</li>
+                <li><code>invert</code> antes de un número invierte el modo activo para <strong>ese número y los siguientes del mismo bloque</strong>:
+                  <div class="ex-inv"><span>+ ⇄ −</span><span>* ⇄ /</span></div>
+                  Un nuevo bloque vuelve a fijar el modo con su propio operador.</li>
+                <li><code>invert</code> va siempre <strong>después del primer número</strong> del bloque y siempre seguido de un número.</li>
+                <li><code>num</code> es un entero sin signo. <code>/</code> es división entera (trunca hacia cero); dividir entre 0 es un <strong>error semántico</strong>.</li>
+              </ul>
+              <div class="tile-label" style="margin-top:12px;"><span class="no">¿Válida?</span></div>
+              <div class="ex-bad">
+                <div class="ok"><code>init 7 - 2 * 3 invert 2</code><span>→ (7 − 2) · 3 / 2 = 7</span></div>
+                <div><code>init 5 + - * + 1</code><span>operadores consecutivos</span></div>
+                <div><code>init 4 *</code><span>operador sin números</span></div>
+                <div><code>init 4 + 2 invert</code><span>invert sin número después</span></div>
+                <div><code>init 4 + invert 2</code><span>invert como primer elemento</span></div>
+              </div>
+            </div>
+            <div class="tile s6 dark rv" id="s19-input">
+              <div class="tile-label"><span class="no">Cadena</span> de entrada</div>
+              <div class="ex-input" style="gap:6px;">
+                <span class="ex-tok kw" style="font-size:1.55rem;">init</span><span class="ex-tok" style="font-size:1.55rem;">10</span><span class="ex-tok op" style="font-size:1.55rem;">+</span><span class="ex-tok" style="font-size:1.55rem;">5</span><span class="ex-tok inv" style="font-size:1.55rem;">invert</span><span class="ex-tok" style="font-size:1.55rem;">3</span><span class="ex-tok" style="font-size:1.55rem;">2</span><span class="ex-tok op" style="font-size:1.55rem;">*</span><span class="ex-tok" style="font-size:1.55rem;">4</span>
+              </div>
+            </div>
+            <div class="tile s6 rv" id="s19-tasks">
+              <div class="tile-label"><span class="no">Se pide</span></div>
+              <ol class="ex-tasks">
+                <li><span>Plantea una <strong>GLC con recursividad por la izquierda</strong> que garantice que todo operador tenga al menos un operando y que soporte <code>invert</code>.</span></li>
+                <li><span><strong>Elimina la recursividad por la izquierda</strong>.</span></li>
+                <li><span>Construye el <strong>esquema de traducción L-atribuido</strong> propagando el modo (<code>op</code>) y el acumulado (<code>ah</code>) como <span class="hl-teal">heredados</span> y devolviendo el resultado (<code>s</code> / <code>val</code>) como <span class="hl-pink">sintetizado</span>.</span></li>
+                <li><span>Dibuja el <strong>grafo de dependencias</strong> para la cadena de entrada hasta obtener el resultado final.</span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           DIAPOSITIVA 20 · EJERCICIO EN CLASE 2 · SOLUCIÓN · MODO Y ACUMULADO HEREDADOS
+           ================================================================= -->
+      <section class="slide" id="s20" aria-label="Solución del ejercicio 2 con gramática, esquema de traducción y grafo de dependencias animado">
+        <div class="pdf-window">
+          <div class="pdf-window-header">
+            <div style="display:flex;align-items:center">
+              <div class="pdf-dots"><span class="pdf-dot pink"></span><span class="pdf-dot"></span><span class="pdf-dot teal"></span></div>
+              <span class="pdf-header-kicker"><strong>EJERCICIO EN CLASE 2</strong> · SOLUCIÓN · MODO Y ACUMULADO HEREDADOS</span>
+            </div>
+            <div class="pdf-header-right">
+              <div class="pdf-header-line"></div>
+              <span class="pdf-header-pg">20 / 20</span>
+              <span class="pdf-header-circle"></span>
+            </div>
+          </div>
+
+          <div class="slide-hdr">
+            <div>
+              <h2 class="slide-title">Solución 2: <span class="accent-teal">op</span> y <span class="accent-teal">ah</span> Bajan, <span class="accent-pink">s</span> Sube y Cruza al Siguiente Bloque</h2>
+              <p class="slide-sub">Bloque <code>+</code>: 10 + 5 = 15; <code>invert</code>: 15 − 3 = 12; el modo persiste: 12 − 2 = 10. Ese 10 (<code>B₁.s</code>) cruza como <code>L'.ah</code> y el bloque <code>* 4</code> da 40.</p>
+            </div>
+          </div>
+          <div class="bento">
+            <div class="tile s4 dark rv" id="s20-steps">
+              <div class="sim-toolbar" style="margin-bottom:8px;">
+                <div class="sim-tabs" id="ex2-tabs">
+                  <button type="button" class="sbtn active" data-t="0">① GLC</button>
+                  <button type="button" class="sbtn" data-t="1">② Sin rec.</button>
+                  <button type="button" class="sbtn" data-t="2">③ Reglas</button>
+                  <button type="button" class="sbtn" data-t="3">④ Esquema</button>
+                </div>
+              </div>
+              <div class="ex-pane on" data-t="0">
+                <div class="tile-label"><span class="no">1.</span> GLC recursiva por la izquierda</div>
+<div class="ex-g sm"><span class="nt">S</span>  → <span class="tk">init num</span> <span class="nt">L</span>
+<span class="nt">L</span>  → <span class="nt">L</span> <span class="nt">B</span> | <span class="nt">B</span>
+<span class="nt">B</span>  → <span class="nt">OP</span> <span class="nt">N</span>
+<span class="nt">N</span>  → <span class="nt">N</span> <span class="tk">num</span>
+   | <span class="nt">N</span> <span class="tk">invert num</span>
+   | <span class="tk">num</span>
+<span class="nt">OP</span> → <span class="tk">+</span> | <span class="tk">-</span> | <span class="tk">*</span></div>
+                <div class="ex-note"><code>B → OP N</code> y <code>N</code> nunca es vacío: <strong>todo operador lleva al menos un número</strong>.</div>
+                <div class="ex-note amber"><code>N</code> siempre empieza con <code>num</code> y <code>invert</code> siempre va seguido de <code>num</code>: <code>init 5 + - * + 1</code> es error de sintaxis porque tras <code>+</code> se exige un <code>num</code>.</div>
+                <div class="ex-note pink">No existe <code>OP → /</code>: la división solo se alcanza con <code>invert</code> en un bloque <code>*</code>.</div>
+              </div>
+              <div class="ex-pane" data-t="1">
+                <div class="tile-label"><span class="no">2.</span> Eliminar la recursividad izquierda</div>
+<div class="ex-g sm"><span class="nt">L</span> → <span class="nt">L</span> <span class="al">B</span> | <span class="be">B</span>     <span class="al">α</span>=B  <span class="be">β</span>=B
+<span class="nt">N</span> → <span class="nt">N</span> <span class="al">num</span> | <span class="nt">N</span> <span class="al">invert num</span> | <span class="be">num</span>
+    <span class="al">α₁</span>=num  <span class="al">α₂</span>=invert num  <span class="be">β</span>=num</div>
+<div class="ex-g sm"><span class="nt">S</span>  → <span class="tk">init num</span> <span class="nt">L</span>
+<span class="nt">L</span>  → <span class="be">B</span> <span class="nw">L'</span>
+<span class="nw">L'</span> → <span class="al">B</span> <span class="nw">L'</span> | ε
+<span class="nt">B</span>  → <span class="nt">OP</span> <span class="nt">N</span>
+<span class="nt">N</span>  → <span class="be">num</span> <span class="nw">N'</span>
+<span class="nw">N'</span> → <span class="al">num</span> <span class="nw">N'</span>
+   | <span class="al">invert num</span> <span class="nw">N'</span> | ε
+<span class="nt">OP</span> → <span class="tk">+</span> | <span class="tk">-</span> | <span class="tk">*</span></div>
+                <div class="ex-note">LL(1): <code>FOLLOW(N') = { +, -, *, $ }</code> no se cruza con <code>{ num, invert }</code> y <code>FOLLOW(L') = { $ }</code> no se cruza con <code>{ +, -, * }</code>.</div>
+              </div>
+              <div class="ex-pane" data-t="2">
+                <div class="tile-label"><span class="no">3.</span> Atributos y reglas semánticas</div>
+                <div class="ex-attrs"><span class="pill pink code">OP.op ↑</span><span class="pill teal code">N, N' .op ↓</span><span class="pill teal code">ah ↓</span><span class="pill pink code">s, S.val ↑</span></div>
+                <div class="ex-note amber" style="font-size:0.78rem;"><code>operar(a, op, b)</code>: <code>a+b</code>, <code>a−b</code>, <code>a·b</code> o <code>a/b</code> (entera; <code>b = 0</code> → error).<br><code>invertir(op)</code>: <code>+ ⇄ −</code>, <code>* ⇄ /</code>.</div>
+                <div class="ex-rr">
+                  <div class="ex-r stack" data-r="1"><b>S → init num L</b><span><span class="h">L.ah = num.lexval</span> · <span class="s">S.val = L.s</span></span></div>
+                  <div class="ex-r stack" data-r="2"><b>L → B L'</b><span><span class="h">B.ah = L.ah</span> · <span class="h">L'.ah = B.s</span> · <span class="s">L.s = L'.s</span></span></div>
+                  <div class="ex-r stack" data-r="3"><b>L' → B L'₁</b><span><span class="h">B.ah = L'.ah</span> · <span class="h">L'₁.ah = B.s</span> · <span class="s">L'.s = L'₁.s</span></span></div>
+                  <div class="ex-r stack" data-r="4"><b>L' → ε</b><span class="s">L'.s = L'.ah</span></div>
+                  <div class="ex-r stack" data-r="5"><b>B → OP N</b><span><span class="h">N.op = OP.op</span> · <span class="h">N.ah = B.ah</span> · <span class="s">B.s = N.s</span></span></div>
+                  <div class="ex-r stack" data-r="6"><b>N → num N'</b><span><span class="h">N'.op = N.op</span><br><span class="h">N'.ah = operar(N.ah, N.op, num.lexval)</span> · <span class="s">N.s = N'.s</span></span></div>
+                  <div class="ex-r stack" data-r="7"><b>N' → num N'₁</b><span><span class="h">N'₁.op = N'.op</span><br><span class="h">N'₁.ah = operar(N'.ah, N'.op, num.lexval)</span> · <span class="s">N'.s = N'₁.s</span></span></div>
+                  <div class="ex-r stack" data-r="8"><b>N' → invert num N'₁</b><span><span class="h">N'₁.op = invertir(N'.op)</span><br><span class="h">N'₁.ah = operar(N'.ah, N'₁.op, num.lexval)</span> · <span class="s">N'.s = N'₁.s</span></span></div>
+                  <div class="ex-r stack" data-r="9"><b>N' → ε</b><span class="s">N'.s = N'.ah</span></div>
+                  <div class="ex-r stack" data-r="10"><b>OP → + | - | *</b><span class="s">OP.op = '+' | '-' | '*'</span></div>
+                </div>
+              </div>
+              <div class="ex-pane" data-t="3">
+                <div class="tile-label"><span class="no">4.</span> Esquema de traducción</div>
+                <div class="ex-rr">
+                  <div class="ex-r stack" data-r="1"><b>S → init num <span class="ex-act">{ L.ah = num.lexval }</span> L <span class="ex-act">{ S.val = L.s }</span></b></div>
+                  <div class="ex-r stack" data-r="2"><b>L → <span class="ex-act">{ B.ah = L.ah }</span> B <span class="ex-act">{ L'.ah = B.s }</span> L' <span class="ex-act">{ L.s = L'.s }</span></b></div>
+                  <div class="ex-r stack" data-r="3"><b>L' → <span class="ex-act">{ B.ah = L'.ah }</span> B <span class="ex-act">{ L'₁.ah = B.s }</span> L'₁ <span class="ex-act">{ L'.s = L'₁.s }</span></b></div>
+                  <div class="ex-r stack" data-r="4"><b>L' → ε <span class="ex-act">{ L'.s = L'.ah }</span></b></div>
+                  <div class="ex-r stack" data-r="5"><b>B → OP <span class="ex-act">{ N.op = OP.op; N.ah = B.ah }</span> N <span class="ex-act">{ B.s = N.s }</span></b></div>
+                  <div class="ex-r stack" data-r="6"><b>N → num <span class="ex-act">{ N'.op = N.op; N'.ah = operar(N.ah, N.op, num.lexval) }</span> N' <span class="ex-act">{ N.s = N'.s }</span></b></div>
+                  <div class="ex-r stack" data-r="7"><b>N' → num <span class="ex-act">{ N'₁.op = N'.op; N'₁.ah = operar(N'.ah, N'.op, num.lexval) }</span> N'₁ <span class="ex-act">{ N'.s = N'₁.s }</span></b></div>
+                  <div class="ex-r stack" data-r="8"><b>N' → invert num <span class="ex-act">{ N'₁.op = invertir(N'.op); N'₁.ah = operar(N'.ah, N'₁.op, num.lexval) }</span> N'₁ <span class="ex-act">{ N'.s = N'₁.s }</span></b></div>
+                  <div class="ex-r stack" data-r="9"><b>N' → ε <span class="ex-act">{ N'.s = N'.ah }</span></b></div>
+                  <div class="ex-r stack" data-r="10"><b>OP → + <span class="ex-act">{ OP.op = '+' }</span> | - <span class="ex-act">{ OP.op = '-' }</span> | * <span class="ex-act">{ OP.op = '*' }</span></b></div>
+                </div>
+              </div>
+            </div>
+            <div class="tile s8 cream-border rv" id="s20-graph">
+              <div class="ex-graph-wrap"><div class="ex-glabel bl">Grafo de dependencias · <code>init 10 + 5 invert 3 2 * 4</code></div><svg class="diagram-svg" id="ex2-svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Árbol anotado con grafo de dependencias para init 10 + 5 invert 3 2 * 4"></svg></div>
+              <div class="sim-caption-box" id="ex2-cap" style="min-height:62px;"><span></span>
+                <div class="ex-ctl"><span class="sim-step-counter" id="ex2-ctr"></span>
+                  <div class="sim-actions">
+                    <button type="button" class="sbtn" id="ex2-reset" aria-label="Reiniciar">⏮</button>
+                    <button type="button" class="sbtn pink" id="ex2-prev" aria-label="Paso anterior">◀</button>
+                    <button type="button" class="sbtn teal" id="ex2-next">Paso ▶</button>
+                    <button type="button" class="sbtn" id="ex2-auto">▶ Auto</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </div>
   </div>
 
@@ -2946,7 +3341,7 @@
 
   <div id="index-drawer" aria-label="Temario rápido de diapositivas">
     <div style="font-family:var(--font-heading);font-size:0.7rem;color:var(--title-pink);padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid var(--border-cream-faint);">
-      TEMARIO INTERACTIVO (16 DIAPOSITIVAS)
+      TEMARIO INTERACTIVO (20 DIAPOSITIVAS)
     </div>
     <div id="index-list"></div>
   </div>
@@ -5954,7 +6349,265 @@ public class ProgramaNode extends Nodo {
     })();
 
     /* =====================================================================
-       15. DEFINICIÓN MAESTRA DE LAS 16 DIAPOSITIVAS Y MOTOR DE PASOS (ENGINE)
+       17. DIAPOSITIVAS 18 Y 20 · SOLUCIONES DE LOS EJERCICIOS EN CLASE
+           Árbol anotado + grafo de dependencias paso a paso (genérico)
+       ===================================================================== */
+    function ExDepSim(p, slideId, M) {
+      const TEAL = '#6db6c7', PINK = '#eb6782', AMBER = '#e6b86a', CREAM = '#dcd9bd';
+      const CW = M.cw || 8.4, RH = M.rh || 16, FS = M.fs || 14;
+      const svg = $('#' + p + '-svg');
+      const map = {};
+      M.nodes.forEach(n => {
+        map[n.id] = n;
+        if (n.k === 'nt') {
+          const lw = Math.max(...n.attrs.map(a => (`${a.n} = ${a.v}`).length)) * CW + 16;
+          n.sw = Math.max(30, n.sym.length * 11 + 12);
+          n.w = n.sw + lw; n.h = Math.max(30, n.attrs.length * RH + 12);
+        } else if (n.k === 'tok') {
+          n.w = n.lex !== undefined ? 48 : Math.max(32, n.sym.length * 10 + 16); n.h = n.lex !== undefined ? 42 : 32;
+        } else { n.w = 28; n.h = 28; }
+      });
+      const rowY = (n, a) => n.y - n.h / 2 + 6 + RH * (n.attrs.findIndex(x => x.n === a) + 0.5) + 1;
+      const kindOf = (n, a) => n.attrs.find(x => x.n === a).t;
+
+      function nodeSVG(n) {
+        const x0 = n.x - n.w / 2, y0 = n.y - n.h / 2;
+        if (n.k === 'nt') {
+          const dv = x0 + n.sw;
+          return `<g class="exn" id="${p}-n-${n.id}">
+            <rect x="${x0}" y="${y0}" width="${n.w}" height="${n.h}" rx="5" fill="#253b4d" stroke="${CREAM}" stroke-width="1.6"/>
+            <line x1="${dv}" y1="${y0}" x2="${dv}" y2="${y0 + n.h}" stroke="rgba(220,217,189,0.35)"/>
+            <text x="${x0 + n.sw / 2}" y="${n.y + 5}" text-anchor="middle" font-size="${FS + 2}" font-weight="700" class="mono" style="fill:#fff">${n.sym}</text>
+            ${n.attrs.map(a => `<text class="a mono" id="${p}-a-${n.id}-${a.n}" x="${dv + 8}" y="${rowY(n, a.n) + FS * 0.34}" font-size="${FS}" style="fill:${a.t === 'h' ? TEAL : PINK}">${a.n} = ?</text>`).join('')}
+          </g>`;
+        }
+        if (n.k === 'tok') {
+          return `<g class="exn" id="${p}-n-${n.id}">
+            <rect x="${x0}" y="${y0}" width="${n.w}" height="${n.h}" rx="9" fill="#1d1f16" stroke="${AMBER}" stroke-width="1.5"/>
+            ${n.lex !== undefined
+              ? `<text x="${n.x}" y="${n.y - 4}" text-anchor="middle" font-size="10" class="mono" style="fill:${AMBER}">${n.sym}</text><text x="${n.x}" y="${n.y + 13}" text-anchor="middle" font-size="16" font-weight="700" class="mono" style="fill:#fff">${n.lex}</text>`
+              : `<text x="${n.x}" y="${n.y + 5}" text-anchor="middle" font-size="15" font-weight="700" class="mono" style="fill:${AMBER}">${n.sym}</text>`}
+          </g>`;
+        }
+        return `<g class="exn" id="${p}-n-${n.id}"><circle cx="${n.x}" cy="${n.y}" r="14" fill="#1d1f16" stroke="${PINK}" stroke-width="1.4" stroke-dasharray="3 2"/>
+          <text x="${n.x}" y="${n.y + 5}" text-anchor="middle" font-size="15" font-weight="700" style="fill:${PINK}">ε</text></g>`;
+      }
+
+      function legendSVG(x, y) {
+        return `<rect x="${x}" y="${y}" width="250" height="88" rx="5" fill="rgba(0,0,0,0.3)" stroke="rgba(220,217,189,0.2)"/>
+          <line x1="${x + 12}" y1="${y + 17}" x2="${x + 42}" y2="${y + 17}" stroke="${TEAL}" stroke-width="2.4" marker-end="url(#${p}-mt)"/>
+          <text x="${x + 52}" y="${y + 21}" font-size="12" class="mono">heredado (↓ →)</text>
+          <line x1="${x + 12}" y1="${y + 38}" x2="${x + 42}" y2="${y + 38}" stroke="${PINK}" stroke-width="2.4" marker-end="url(#${p}-mp)"/>
+          <text x="${x + 52}" y="${y + 42}" font-size="12" class="mono">sintetizado (↑)</text>
+          <rect x="${x + 16}" y="${y + 52}" width="22" height="14" rx="5" fill="#1d1f16" stroke="${AMBER}" stroke-width="1.4"/>
+          <text x="${x + 52}" y="${y + 63}" font-size="12" class="mono">token (léxico)</text>
+          <text x="${x + 27}" y="${y + 82}" text-anchor="middle" font-size="13" font-weight="700" style="fill:${PINK}">ε</text>
+          <text x="${x + 52}" y="${y + 81}" font-size="12" class="mono">producción vacía</text>`;
+      }
+
+      const [VW, VH] = M.vb;
+      svg.setAttribute('viewBox', `0 0 ${VW} ${VH}`);
+      svg.innerHTML = `<defs>
+          <marker id="${p}-mt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="${TEAL}"/></marker>
+          <marker id="${p}-mp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="${PINK}"/></marker>
+          <marker id="${p}-ms" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="${PINK}"/></marker>
+          <marker id="${p}-mst" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="${TEAL}"/></marker>
+        </defs>
+        <g>${legendSVG(M.legend[0], M.legend[1])}</g>
+        <g>${M.edges.map(([a, b]) => { const A = map[a], B = map[b];
+          return `<line x1="${A.x}" y1="${A.y + A.h / 2}" x2="${B.x}" y2="${B.y - B.h / 2}" stroke="rgba(220,217,189,0.3)" stroke-width="1.4" stroke-dasharray="4 3"/>`; }).join('')}</g>
+        <g id="${p}-flow"></g>
+        <g>${M.nodes.map(nodeSVG).join('')}</g>
+        <g id="${p}-loops"></g>
+        <g id="${p}-orb" class="orb-tok hide"><circle class="halo" r="15"/><circle class="core" r="7"/></g>`;
+      const orb = $('#' + p + '-orb');
+
+      function arc(a, b) {
+        const p1 = rectPort(a.x, a.y, a.w, a.h, b.x, b.y, 2), p2 = rectPort(b.x, b.y, b.w, b.h, a.x, a.y, 4);
+        const dx = p2.x - p1.x, dy = p2.y - p1.y, len = Math.hypot(dx, dy) || 1, bend = Math.min(18, len * 0.2);
+        const cx = (p1.x + p2.x) / 2 + (dy / len) * bend, cy = (p1.y + p2.y) / 2 - (dx / len) * bend;
+        return { p1, p2, d: `M${p1.x.toFixed(1)},${p1.y.toFixed(1)} Q${cx.toFixed(1)},${cy.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}` };
+      }
+      /* Dependencia dentro del mismo nodo (p. ej. total = tipo_tam + …, o s = ah en ε): bucle por el borde derecho */
+      function loop(n, a, b) {
+        const xr = n.x + n.w / 2, y1 = rowY(n, a), y2 = rowY(n, b);
+        return { d: `M${xr - 4},${y1} C${xr + 14},${y1} ${xr + 14},${y2} ${xr - 2},${y2}`, x: xr + 9, y1, y2 };
+      }
+
+      let k = 0, timer = null, tab = 0;
+      const S = M.steps;
+      function setTab(t) {
+        tab = t;
+        $$(`#${p}-tabs .sbtn`).forEach(b => b.classList.toggle('active', +b.dataset.t === t));
+        $$(`#${slideId}-steps .ex-pane`).forEach(x => x.classList.toggle('on', +x.dataset.t === t));
+      }
+      function stopAuto() { if (timer) { clearInterval(timer); timer = null; } $('#' + p + '-auto').textContent = '▶ Auto'; }
+
+      function render(i, animate = true) {
+        k = Math.max(0, Math.min(S.length, i));
+        const done = S.slice(0, k), cur = k ? S[k - 1] : null;
+        if (cur && tab < 2) setTab(2);
+        const hot = new Set(cur ? [...cur.set.map(s => s[0]), ...(cur.hot || [])] : []);
+        M.nodes.forEach(n => {
+          $(`#${p}-n-${n.id}`).classList.toggle('cur', hot.has(n.id));
+          if (n.k !== 'nt') return;
+          n.attrs.forEach(a => {
+            const el = $(`#${p}-a-${n.id}-${a.n}`);
+            const ok = done.some(s => s.set.some(([id, an]) => id === n.id && an === a.n));
+            el.textContent = `${a.n} = ${ok ? a.v : '?'}`;
+            el.classList.toggle('new', !!cur && cur.set.some(([id, an]) => id === n.id && an === a.n));
+          });
+        });
+        let flow = '', loops = '';
+        done.forEach(s => {
+          const tgt = map[s.set[0][0]], syn = kindOf(tgt, s.set[0][1]) === 's';
+          const col = syn ? PINK : TEAL, isCur = s === cur, sw = isCur ? 2.8 : 1.9, op = isCur ? 1 : 0.72;
+          (s.from || []).forEach(f => {
+            if (f[0] === tgt.id) {
+              loops += `<path d="${loop(tgt, f[1], s.set[0][1]).d}" fill="none" stroke="${col}" stroke-width="${isCur ? 2.2 : 1.6}" opacity="${op}" marker-end="url(#${p}-${syn ? 'ms' : 'mst'})"/>`;
+            } else {
+              flow += `<path d="${arc(map[f[0]], tgt).d}" fill="none" stroke="${col}" stroke-width="${sw}" opacity="${op}" marker-end="url(#${p}-${syn ? 'mp' : 'mt'})"/>`;
+            }
+          });
+        });
+        $('#' + p + '-flow').innerHTML = flow;
+        $('#' + p + '-loops').innerHTML = loops;
+        $$(`#${slideId}-steps .ex-r`).forEach(r => {
+          const on = !!cur && +r.dataset.r === cur.rule;
+          const syn = cur && kindOf(map[cur.set[0][0]], cur.set[0][1]) === 's';
+          r.classList.toggle('on-s', on && syn);
+          r.classList.toggle('on-h', on && !syn);
+          if (on && animate && r.closest('.ex-pane.on')) r.scrollIntoView({ block: 'nearest' });
+        });
+        $(`#${p}-cap span`).innerHTML = cur ? cur.msg : M.intro;
+        $(`#${p}-cap`).classList.toggle('pink-accent', !!cur && kindOf(map[cur.set[0][0]], cur.set[0][1]) === 's');
+        $(`#${p}-ctr`).textContent = `Paso ${k} / ${S.length}`;
+        $('#' + p + '-prev').disabled = k === 0;
+        $('#' + p + '-next').disabled = k === S.length;
+        if (!cur) { orb.classList.add('hide'); return; }
+        const tgt = map[cur.set[0][0]], syn = kindOf(tgt, cur.set[0][1]) === 's';
+        const src = (cur.from || []).find(f => f[0] !== tgt.id);
+        if (src) { const g = arc(map[src[0]], tgt); animateOrbSegment(orb, g.p1.x, g.p1.y, g.p2.x, g.p2.y, animate ? 450 : 0, syn); }
+        else if (cur.from && cur.from.length) { const l = loop(tgt, cur.from[0][1], cur.set[0][1]); animateOrbSegment(orb, l.x, l.y1, l.x, l.y2, animate ? 380 : 0, syn); }
+        else if (cur.hot && cur.hot.length) { const e = map[cur.hot[0]]; animateOrbSegment(orb, e.x, e.y - 14, tgt.x, tgt.y + tgt.h / 2 + 3, animate ? 420 : 0, syn); }
+        else orb.classList.add('hide');
+      }
+
+      $(`#${p}-tabs`).addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) setTab(+b.dataset.t); });
+      $('#' + p + '-reset').addEventListener('click', () => { stopAuto(); render(0, false); });
+      $('#' + p + '-prev').addEventListener('click', () => { stopAuto(); render(k - 1); });
+      $('#' + p + '-next').addEventListener('click', () => { stopAuto(); render(k + 1); });
+      $('#' + p + '-auto').addEventListener('click', () => {
+        if (timer) { stopAuto(); return; }
+        if (k >= S.length) render(0, false);
+        $('#' + p + '-auto').textContent = '⏸ Pausa';
+        timer = setInterval(() => {
+          if (!$('#' + slideId).classList.contains('active') || k >= S.length) stopAuto();
+          else render(k + 1);
+        }, 1500);
+      });
+      setTab(0);
+      render(0, false);
+      return {
+        /* Con las flechas del teclado: primero las 4 pestañas de la solución, luego el grafo paso a paso */
+        nextStep() { stopAuto(); if (k === 0 && tab < 3) { setTab(tab + 1); return true; } if (k < S.length) { render(k + 1); return true; } return false; },
+        prevStep() { stopAuto(); if (k > 0) { render(k - 1); return true; } if (tab > 0) { setTab(tab - 1); return true; } return false; },
+        reset() { stopAuto(); setTab(0); render(0, false); }
+      };
+    }
+
+    /* ---------- Ejercicio 1: double x, y, z ; ---------- */
+    const Ex1Sim = (() => {
+      const Y = d => 36 + d * 80;
+      const nt = (id, sym, x, d, attrs) => ({ id, k: 'nt', sym, x, y: Y(d), attrs });
+      const tk = (id, sym, x, d) => ({ id, k: 'tok', sym, x, y: Y(d) });
+      const H = (n, v) => ({ n, t: 'h', v }), Sx = (n, v) => ({ n, t: 's', v });
+      return ExDepSim('ex1', 's18', {
+        vb: [940, 470], legend: [14, 356], fs: 15, cw: 9, rh: 18,
+        nodes: [
+          nt('D', 'D', 380, 0, [Sx('total', 24)]),
+          nt('T', 'T', 150, 1, [Sx('tam', 8)]), nt('L', 'L', 430, 1, [H('tipo_tam', 8), Sx('total', 24)]), tk('semi', ';', 660, 1),
+          tk('dbl', 'double', 150, 2), tk('idx', 'id x', 310, 2), nt('Lp', "L'", 550, 2, [H('tipo_tam', 8), Sx('total', 16)]),
+          tk('c1', ',', 430, 3), tk('idy', 'id y', 510, 3), nt('Lp1', "L'₁", 690, 3, [H('tipo_tam', 8), Sx('total', 8)]),
+          tk('c2', ',', 580, 4), tk('idz', 'id z', 660, 4), nt('Lp2', "L'₂", 830, 4, [H('tipo_tam', 8), Sx('total', 0)]),
+          { id: 'e', k: 'eps', x: 830, y: Y(5) }
+        ],
+        edges: [['D', 'T'], ['D', 'L'], ['D', 'semi'], ['T', 'dbl'], ['L', 'idx'], ['L', 'Lp'], ['Lp', 'c1'], ['Lp', 'idy'], ['Lp', 'Lp1'],
+          ['Lp1', 'c2'], ['Lp1', 'idz'], ['Lp1', 'Lp2'], ['Lp2', 'e']],
+        intro: 'Árbol de análisis de <code>double x, y, z;</code> con la gramática sin recursión. Cada <code>L\'</code> guarda <span class="hl-teal">tipo_tam ↓</span> y <span class="hl-pink">total ↑</span>. Pulsa <strong>Paso ▶</strong>.',
+        steps: [
+          { set: [['T', 'tam']], from: [['dbl']], rule: 3, msg: '<strong class="hl-pink">Sintetizado:</strong> <code>T → double</code> ⇒ <code>T.tam = 8</code>. El tamaño nace en la hoja del tipo.' },
+          { set: [['L', 'tipo_tam']], from: [['T', 'tam']], rule: 1, msg: '<strong class="hl-teal">Heredado (→):</strong> <code>D → T L ;</code> ⇒ <code>L.tipo_tam = T.tam = 8</code>. El valor cruza al <strong>hermano derecho</strong>.' },
+          { set: [['Lp', 'tipo_tam']], from: [['L', 'tipo_tam']], rule: 5, msg: '<strong class="hl-teal">Heredado (↓):</strong> <code>L → id L\'</code> ⇒ <code>L\'.tipo_tam = L.tipo_tam = 8</code>. <code>x</code> ya sabe que ocupa 8 bytes.' },
+          { set: [['Lp1', 'tipo_tam']], from: [['Lp', 'tipo_tam']], rule: 6, msg: '<strong class="hl-teal">Heredado (↓):</strong> <code>L\' → , id L\'₁</code> ⇒ <code>L\'₁.tipo_tam = 8</code> (para <code>y</code>).' },
+          { set: [['Lp2', 'tipo_tam']], from: [['Lp1', 'tipo_tam']], rule: 6, msg: '<strong class="hl-teal">Heredado (↓):</strong> <code>L\'₂.tipo_tam = 8</code> (para <code>z</code>). El tamaño llegó al fondo de la lista.' },
+          { set: [['Lp2', 'total']], from: [], hot: ['e'], rule: 7, msg: '<strong class="hl-pink">Caso base:</strong> <code>L\'₂ → ε</code> ⇒ <code>L\'₂.total = 0</code>. Ya no hay más identificadores; aquí empieza el regreso.' },
+          { set: [['Lp1', 'total']], from: [['Lp1', 'tipo_tam'], ['Lp2', 'total']], hot: ['idz'], rule: 6, msg: '<strong class="hl-pink">Sintetizado (↑):</strong> <code>L\'₁.total = L\'₁.tipo_tam + L\'₂.total = 8 + 0 = 8</code> (los bytes de <code>z</code>).' },
+          { set: [['Lp', 'total']], from: [['Lp', 'tipo_tam'], ['Lp1', 'total']], hot: ['idy'], rule: 6, msg: '<strong class="hl-pink">Sintetizado (↑):</strong> <code>L\'.total = 8 + 8 = 16</code> (<code>y</code> y <code>z</code>).' },
+          { set: [['L', 'total']], from: [['L', 'tipo_tam'], ['Lp', 'total']], hot: ['idx'], rule: 5, msg: '<strong class="hl-pink">Sintetizado (↑):</strong> <code>L.total = L.tipo_tam + L\'.total = 8 + 16 = 24</code> (<code>x</code>, <code>y</code> y <code>z</code>).' },
+          { set: [['D', 'total']], from: [['L', 'total']], rule: 1, msg: '<strong class="hl-green">Resultado:</strong> <code>D.total = L.total =</code> <span class="ex-result">24 bytes</span> = 3 variables × 8 bytes. Cada flecha apunta en el orden en que deben evaluarse los atributos.' }
+        ]
+      });
+    })();
+
+    /* ---------- Ejercicio 2: init 10 + 5 invert 3 2 * 4 ---------- */
+    const Ex2Sim = (() => {
+      const Y = d => 30 + d * 72;
+      const nt = (id, sym, x, d, attrs) => ({ id, k: 'nt', sym, x, y: Y(d), attrs });
+      const tk = (id, sym, x, d, lex) => ({ id, k: 'tok', sym, x, y: Y(d), lex });
+      const H = (n, v) => ({ n, t: 'h', v }), Sx = (n, v) => ({ n, t: 's', v });
+      const N3 = (op, ah, s) => [H('op', `'${op}'`), H('ah', ah), Sx('s', s)];
+      return ExDepSim('ex2', 's20', {
+        vb: [990, 548], legend: [730, 10], fs: 13.5, cw: 8.2, rh: 15,
+        nodes: [
+          nt('S', 'S', 200, 0, [Sx('val', 40)]),
+          tk('init', 'init', 46, 1), tk('n10', 'num', 112, 1, 10), nt('L', 'L', 330, 1, [H('ah', 10), Sx('s', 40)]),
+          nt('B1', 'B₁', 230, 2, [H('ah', 10), Sx('s', 10)]), nt('Lp', "L'", 680, 2, [H('ah', 10), Sx('s', 40)]),
+          nt('OP1', 'OP', 84, 3, [Sx('op', "'+'")]), nt('N1', 'N₁', 300, 3, N3('+', 10, 10)),
+          nt('B2', 'B₂', 620, 3, [H('ah', 10), Sx('s', 40)]), nt('Lp1', "L'₁", 905, 3, [H('ah', 40), Sx('s', 40)]),
+          tk('plus', '+', 84, 4), tk('n5', 'num', 196, 4, 5), nt('Np1', "N'₁", 375, 4, N3('+', 15, 10)),
+          nt('OP2', 'OP', 532, 4, [Sx('op', "'*'")]), nt('N2', 'N₂', 735, 4, N3('*', 10, 40)), { id: 'e3', k: 'eps', x: 905, y: Y(4) },
+          tk('inv', 'invert', 244, 5), tk('n3', 'num', 316, 5, 3), nt('Np2', "N'₂", 440, 5, N3('-', 12, 10)),
+          tk('star', '*', 532, 5), tk('n4', 'num', 660, 5, 4), nt('Np4', "N'₄", 810, 5, N3('*', 40, 40)),
+          tk('n2', 'num', 400, 6, 2), nt('Np3', "N'₃", 520, 6, N3('-', 10, 10)), { id: 'e2', k: 'eps', x: 810, y: Y(6) },
+          { id: 'e1', k: 'eps', x: 520, y: Y(6) + 62 }
+        ],
+        edges: [['S', 'init'], ['S', 'n10'], ['S', 'L'], ['L', 'B1'], ['L', 'Lp'], ['B1', 'OP1'], ['B1', 'N1'], ['OP1', 'plus'],
+          ['N1', 'n5'], ['N1', 'Np1'], ['Np1', 'inv'], ['Np1', 'n3'], ['Np1', 'Np2'], ['Np2', 'n2'], ['Np2', 'Np3'], ['Np3', 'e1'],
+          ['Lp', 'B2'], ['Lp', 'Lp1'], ['Lp1', 'e3'], ['B2', 'OP2'], ['B2', 'N2'], ['OP2', 'star'], ['N2', 'n4'], ['N2', 'Np4'], ['Np4', 'e2']],
+        intro: 'Árbol de análisis con la gramática sin recursión (los subíndices numeran las instancias). <span class="hl-teal">op</span> y <span class="hl-teal">ah</span> bajan, <span class="hl-pink">s</span> sube. Pulsa <strong>Paso ▶</strong>.',
+        steps: [
+          { set: [['L', 'ah']], from: [['n10']], rule: 1, msg: '<strong class="hl-teal">Heredado:</strong> <code>S → init num L</code> ⇒ <code>L.ah = num.lexval = 10</code>. El acumulado arranca en 10.' },
+          { set: [['B1', 'ah']], from: [['L', 'ah']], rule: 2, msg: '<strong class="hl-teal">Heredado (↓):</strong> <code>L → B L\'</code> ⇒ <code>B₁.ah = L.ah = 10</code>.' },
+          { set: [['OP1', 'op']], from: [['plus']], rule: 10, msg: '<strong class="hl-pink">Sintetizado:</strong> <code>OP → +</code> ⇒ <code>OP.op = \'+\'</code>. El operador define el modo del bloque.' },
+          { set: [['N1', 'op'], ['N1', 'ah']], from: [['OP1', 'op'], ['B1', 'ah']], rule: 5, msg: '<strong class="hl-teal">Heredado (→ y ↓):</strong> <code>B → OP N</code> ⇒ <code>N₁.op = OP.op = \'+\'</code> y <code>N₁.ah = B₁.ah = 10</code>.' },
+          { set: [['Np1', 'op'], ['Np1', 'ah']], from: [['N1', 'ah'], ['n5']], rule: 6, msg: '<strong class="hl-teal">Heredado:</strong> <code>N → num N\'</code> ⇒ <code>N\'₁.op = \'+\'</code>, <code>N\'₁.ah = operar(10, \'+\', 5) =</code> <strong>15</strong>.' },
+          { set: [['Np2', 'op'], ['Np2', 'ah']], from: [['Np1', 'ah'], ['n3']], hot: ['inv'], rule: 8, msg: '<strong class="hl-amber">invert:</strong> <code>N\'₂.op = invertir(\'+\') = \'-\'</code> y se aplica de inmediato: <code>N\'₂.ah = operar(15, \'-\', 3) =</code> <strong>12</strong>.' },
+          { set: [['Np3', 'op'], ['Np3', 'ah']], from: [['Np2', 'ah'], ['n2']], rule: 7, msg: '<strong class="hl-teal">El modo persiste:</strong> <code>N\'₃.op = N\'₂.op = \'-\'</code>, <code>N\'₃.ah = operar(12, \'-\', 2) =</code> <strong>10</strong>.' },
+          { set: [['Np3', 's']], from: [['Np3', 'ah']], hot: ['e1'], rule: 9, msg: '<strong class="hl-pink">Fin del bloque:</strong> <code>N\'₃ → ε</code> ⇒ <code>N\'₃.s = N\'₃.ah = 10</code>. El heredado se vuelve sintetizado.' },
+          { set: [['Np2', 's']], from: [['Np3', 's']], rule: 7, msg: '<strong class="hl-pink">Sintetizado (↑):</strong> <code>N\'₂.s = N\'₃.s = 10</code>.' },
+          { set: [['Np1', 's']], from: [['Np2', 's']], rule: 8, msg: '<strong class="hl-pink">Sintetizado (↑):</strong> <code>N\'₁.s = N\'₂.s = 10</code>.' },
+          { set: [['N1', 's']], from: [['Np1', 's']], rule: 6, msg: '<strong class="hl-pink">Sintetizado (↑):</strong> <code>N₁.s = N\'₁.s = 10</code>.' },
+          { set: [['B1', 's']], from: [['N1', 's']], rule: 5, msg: '<strong class="hl-pink">Sintetizado (↑):</strong> <code>B₁.s = N₁.s = 10</code>. El primer bloque terminó: <code>10 + 5 − 3 − 2 = 10</code>.' },
+          { set: [['Lp', 'ah']], from: [['B1', 's']], rule: 2, msg: '<strong class="hl-teal">Cruce clave (→):</strong> <code>L\'.ah = B₁.s = 10</code>. El resultado sintetizado del bloque 1 se <strong>hereda</strong> al hermano derecho para alimentar al bloque 2.' },
+          { set: [['B2', 'ah']], from: [['Lp', 'ah']], rule: 3, msg: '<strong class="hl-teal">Heredado (↓):</strong> <code>L\' → B L\'₁</code> ⇒ <code>B₂.ah = L\'.ah = 10</code>.' },
+          { set: [['OP2', 'op']], from: [['star']], rule: 10, msg: '<strong class="hl-pink">Sintetizado:</strong> <code>OP → *</code> ⇒ <code>OP.op = \'*\'</code>. El nuevo bloque fija su propio modo: el <code>\'-\'</code> del <code>invert</code> ya no aplica.' },
+          { set: [['N2', 'op'], ['N2', 'ah']], from: [['OP2', 'op'], ['B2', 'ah']], rule: 5, msg: '<strong class="hl-teal">Heredado:</strong> <code>N₂.op = \'*\'</code>, <code>N₂.ah = B₂.ah = 10</code>.' },
+          { set: [['Np4', 'op'], ['Np4', 'ah']], from: [['N2', 'ah'], ['n4']], rule: 6, msg: '<strong class="hl-teal">Heredado:</strong> <code>N\'₄.op = \'*\'</code>, <code>N\'₄.ah = operar(10, \'*\', 4) =</code> <strong>40</strong>.' },
+          { set: [['Np4', 's']], from: [['Np4', 'ah']], hot: ['e2'], rule: 9, msg: '<strong class="hl-pink">Fin del bloque:</strong> <code>N\'₄ → ε</code> ⇒ <code>N\'₄.s = N\'₄.ah = 40</code>.' },
+          { set: [['N2', 's']], from: [['Np4', 's']], rule: 6, msg: '<strong class="hl-pink">Sintetizado (↑):</strong> <code>N₂.s = N\'₄.s = 40</code>.' },
+          { set: [['B2', 's']], from: [['N2', 's']], rule: 5, msg: '<strong class="hl-pink">Sintetizado (↑):</strong> <code>B₂.s = N₂.s = 40</code>.' },
+          { set: [['Lp1', 'ah']], from: [['B2', 's']], rule: 3, msg: '<strong class="hl-teal">Heredado (→):</strong> <code>L\'₁.ah = B₂.s = 40</code>.' },
+          { set: [['Lp1', 's']], from: [['Lp1', 'ah']], hot: ['e3'], rule: 4, msg: '<strong class="hl-pink">No hay más bloques:</strong> <code>L\'₁ → ε</code> ⇒ <code>L\'₁.s = L\'₁.ah = 40</code>.' },
+          { set: [['Lp', 's']], from: [['Lp1', 's']], rule: 3, msg: '<strong class="hl-pink">Sintetizado (↑):</strong> <code>L\'.s = L\'₁.s = 40</code>.' },
+          { set: [['L', 's']], from: [['Lp', 's']], rule: 2, msg: '<strong class="hl-pink">Sintetizado (↑):</strong> <code>L.s = L\'.s = 40</code>.' },
+          { set: [['S', 'val']], from: [['L', 's']], rule: 1, msg: '<strong class="hl-green">Resultado:</strong> <code>S.val = L.s =</code> <span class="ex-result">40</span> = <code>((10 + 5 − 3 − 2) · 4)</code>.' }
+        ]
+      });
+    })();
+
+    /* =====================================================================
+       15. DEFINICIÓN MAESTRA DE LAS 20 DIAPOSITIVAS Y MOTOR DE PASOS (ENGINE)
        ===================================================================== */
     const SLIDES = [
       {
@@ -6075,6 +6728,36 @@ public class ProgramaNode extends Nodo {
         title: 'AST con Visitors de ANTLR4 (nodos especializados)',
         sim: AstVis,
         steps: [{ show: ['#s16-trees', '#s16-code'], note: 'Cada visitX visita a sus hijos y devuelve un nodo especializado: SumaNode, RestaNode, MultiplicacionNode, DivisionNode, PotenciaNode y AsignacionNode. El AST se construye de abajo hacia arriba.' }]
+      },
+      {
+        id: 's17', kicker: 'Ejercicio 1', title: 'Ejercicio en Clase 1 · Enunciado: Memoria en Declaraciones',
+        steps: [
+          { show: ['#s17-ctx'], note: 'Lee el contexto con el grupo: el tipo aparece <b>una sola vez</b> a la izquierda, pero cada <code>id</code> de la derecha necesita conocerlo. Esa es la pista de que hará falta un atributo <b>heredado</b>.' },
+          { show: ['#s17-input'], note: 'Cadena de prueba: <code>double x, y, z;</code>. Pide a los alumnos que anticipen el resultado (3 × 8 = 24 bytes) antes de diseñar la gramática.' },
+          { show: ['#s17-tasks'], note: 'Da tiempo para resolver los 4 incisos. Sugerencia: 1) recursiva por la izquierda <code>L → L , id | id</code>; 2) aplicar <code>A → β A\', A\' → α A\' | ε</code>; 3) <code>tipo_tam ↓</code> y <code>total ↑</code>; 4) grafo sobre el árbol anotado.' }
+        ]
+      },
+      {
+        id: 's18', kicker: 'Ejercicio 1', title: 'Solución 1: Tamaño Heredado y Total Sintetizado',
+        sim: Ex1Sim,
+        steps: [
+          { show: ['#s18-steps', '#s18-graph'], note: 'Con <b>→</b> recorre las pestañas ① GLC, ② sin recursión, ③ reglas y ④ esquema con acciones incrustadas; después el grafo avanza paso a paso (10 pasos) resaltando la regla usada. Enfatiza el <b>cruce horizontal</b> <code>T.tam → L.tipo_tam</code> y el regreso <code>0 → 8 → 16 → 24</code>.' }
+        ]
+      },
+      {
+        id: 's19', kicker: 'Ejercicio 2', title: 'Ejercicio en Clase 2 · Enunciado: Calculadora de Modos Persistentes',
+        steps: [
+          { show: ['#s19-ctx'], note: 'Repasa las reglas con los ejemplos de la parte inferior: los ✘ son errores de <b>sintaxis</b> que la gramática debe rechazar. La división entre 0 sería un error <b>semántico</b> (la gramática no lo puede impedir).' },
+          { show: ['#s19-input'], note: 'Antes de la gramática, que evalúen a mano: <code>10 + 5 = 15</code>, invert → <code>15 − 3 = 12</code>, <code>12 − 2 = 10</code>, nuevo bloque <code>* 4 = 40</code>.' },
+          { show: ['#s19-tasks'], note: 'Los atributos están dados: <code>op</code> y <code>ah</code> heredados, <code>s</code>/<code>val</code> sintetizados. Lo difícil es ver que el resultado de un bloque (<b>sintetizado</b>) se convierte en el acumulado <b>heredado</b> del siguiente.' }
+        ]
+      },
+      {
+        id: 's20', kicker: 'Ejercicio 2', title: 'Solución 2: Modo y Acumulado Heredados, Resultado Sintetizado',
+        sim: Ex2Sim,
+        steps: [
+          { show: ['#s20-steps', '#s20-graph'], note: 'Con <b>→</b> recorre las 4 pestañas y luego los 25 pasos del grafo. Momentos clave: paso 6 (<code>invert</code> cambia el modo a <code>\'-\'</code> y se aplica de inmediato), paso 7 (el modo persiste), paso 13 (<code>B₁.s</code> cruza como <code>L\'.ah</code>) y paso 15 (el nuevo bloque fija <code>\'*\'</code>).' }
+        ]
       }
     ];
 
